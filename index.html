@@ -1,0 +1,2356 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1.0,viewport-fit=cover">
+<title>Olivius Latín · Analiza oraciones (Edición Definitiva)</title>
+<meta name="claude:search" content="Aplicación de práctica de latín en español: analiza oraciones palabra por palabra (morfología y función sintáctica), con sesiones de 5 oraciones y repaso general. Incluye flashcards y quiz de literatura latina, mascotas romanas, vidas, XP y modo claro/oscuro. Parecida a una app tipo Duolingo para latín.">
+<style>
+:root{
+  --bg:#FAF7EF;--card:#FFFFFF;--ink:#1D2820;--mut:#66756A;
+  --olive:#557A27;--olive-d:#3B5719;--olive-b:#E6F1D8;
+  --pimiento:#C93B2B;--pimiento-d:#8E251A;--pimiento-b:#FCE4E1;
+  --laurel:#D4961D;--laurel-d:#9E6D0E;--laurel-b:#FFF4D6;
+  --marble:#EDE6D3;--marble-d:#CFC5AC;
+  --acc:#2F6DB5;--acc-d:#23528A;--acc-b:#E2EEFC;
+  --ok:#469E36;--ok-d:#317425;--okb:#DDF4D6;
+  --bad:#D13E36;--bad-d:#9B2923;--badb:#FDE1DF;
+  --line:#DCD5C2;
+  box-sizing:border-box;
+  padding-top:env(safe-area-inset-top,0px);
+  padding-bottom:env(safe-area-inset-bottom,0px);
+}
+@media(prefers-color-scheme:dark){
+  :root:not([data-theme=light]){
+    --bg:#101713;--card:#19231D;--ink:#ECF2EC;--mut:#9AA99F;
+    --olive:#78A938;--olive-d:#527822;--olive-b:#223324;
+    --pimiento:#E65C4B;--pimiento-d:#A83B2E;--pimiento-b:#3D1E1B;
+    --laurel:#F0B83A;--laurel-d:#B5841C;--laurel-b:#362B12;
+    --marble:#212E26;--marble-d:#314237;
+    --acc:#6FA6EA;--acc-d:#4A7EC0;--acc-b:#1B2D44;
+    --ok:#67C256;--ok-d:#438F36;--okb:#1B3720;
+    --bad:#EE6E66;--bad-d:#B2423B;--badb:#3E1E1D;
+    --line:#2B3B31;color-scheme:dark;
+  }
+}
+:root[data-theme=dark]{
+  --bg:#101713;--card:#19231D;--ink:#ECF2EC;--mut:#9AA99F;
+  --olive:#78A938;--olive-d:#527822;--olive-b:#223324;
+  --pimiento:#E65C4B;--pimiento-d:#A83B2E;--pimiento-b:#3D1E1B;
+  --laurel:#F0B83A;--laurel-d:#B5841C;--laurel-b:#362B12;
+  --marble:#212E26;--marble-d:#314237;
+  --acc:#6FA6EA;--acc-d:#4A7EC0;--acc-b:#1B2D44;
+  --ok:#67C256;--ok-d:#438F36;--okb:#1B3720;
+  --bad:#EE6E66;--bad-d:#B2423B;--badb:#3E1E1D;
+  --line:#2B3B31;color-scheme:dark;
+}
+*,*::before,*::after{box-sizing:inherit}
+body{
+  margin:0;background:var(--bg);color:var(--ink);
+  font-family:'Segoe UI',system-ui,-apple-system,sans-serif;
+  line-height:1.45;
+  background-image:
+    radial-gradient(circle at 12% 8%, color-mix(in srgb,var(--olive) 8%,transparent) 0 180px, transparent 181px),
+    radial-gradient(circle at 88% 22%, color-mix(in srgb,var(--laurel) 9%,transparent) 0 210px, transparent 211px);
+  transition:background-color .28s,color .28s;
+}
+button{
+  font-family:inherit;cursor:pointer;color:var(--ink);
+  transition:transform .14s cubic-bezier(.34,1.56,.64,1), box-shadow .14s, background-color .18s, border-color .18s;
+}
+button:hover:not(:disabled){transform:translateY(-2px)}
+button:active:not(:disabled){transform:translateY(2px) scale(.97)}
+button:disabled{opacity:.45;cursor:not-allowed}
+
+main{max-width:700px;margin:0 auto;padding:12px 14px 156px;position:relative}
+
+/* ==================== ORNAMENTACIÓN GRECORROMANA Y ANIMACIONES DE INTERFAZ ==================== */
+@keyframes fadeSlideUp{
+  from{opacity:0;transform:translateY(14px) scale(.985)}
+  to{opacity:1;transform:translateY(0) scale(1)}
+}
+@keyframes popIn{
+  0%{opacity:0;transform:scale(.82)}
+  70%{transform:scale(1.04)}
+  100%{opacity:1;transform:scale(1)}
+}
+@keyframes shimmerGold{
+  0%{background-position:-200% 0}
+  100%{background-position:200% 0}
+}
+@keyframes pulseHeart{
+  0%,100%{transform:scale(1)}
+  50%{transform:scale(1.22)}
+}
+@keyframes shakeHit{
+  0%,100%{transform:translateX(0)}
+  20%,60%{transform:translateX(-6px)}
+  40%,80%{transform:translateX(6px)}
+}
+.anim-view{animation:fadeSlideUp .32s cubic-bezier(.22,1,.36,1)}
+.anim-pop{animation:popIn .28s cubic-bezier(.34,1.56,.64,1)}
+.anim-shake{animation:shakeHit .38s ease-in-out}
+
+.meander-bar{
+  height:9px;border-radius:6px;margin-bottom:10px;opacity:.85;
+  background:repeating-linear-gradient(90deg,var(--laurel) 0 10px,transparent 10px 14px,var(--olive) 14px 24px,transparent 24px 28px);
+  box-shadow:0 2px 6px color-mix(in srgb,var(--laurel) 20%,transparent);
+}
+
+/* Cabecera común */
+.hdr{display:flex;align-items:center;justify-content:space-between;gap:8px;margin-bottom:10px;flex-wrap:wrap}
+.brand{
+  display:flex;align-items:center;gap:8px;font-weight:900;font-size:17px;color:var(--ink);
+  background:var(--card);border:2px solid var(--line);border-bottom-width:4px;
+  padding:6px 12px;border-radius:14px;box-shadow:0 3px 10px rgba(0,0,0,.04);
+}
+.brand-dot{
+  width:14px;height:14px;border-radius:50%;
+  background:radial-gradient(circle at 35% 35%,var(--pimiento) 0 38%,var(--olive) 42% 100%);
+  display:inline-block;box-shadow:0 0 0 2px var(--laurel-b);
+}
+.hdr-tools{display:flex;align-items:center;gap:6px;flex-wrap:wrap}
+.pill-stat{
+  background:linear-gradient(135deg,var(--laurel-b),var(--card));
+  border:2px solid var(--laurel);border-bottom-width:3px;
+  border-radius:12px;padding:5px 10px;font-size:13px;font-weight:900;color:var(--laurel-d);
+}
+:root[data-theme=dark] .pill-stat{color:var(--laurel)}
+.icon-btn{
+  background:var(--card);border:2px solid var(--line);border-bottom-width:3px;
+  border-radius:12px;padding:6px 10px;font-size:13px;font-weight:800;
+}
+
+/* Botones principales estilo 3D táctil */
+.btn{
+  background:var(--olive);color:#fff;border:none;border-bottom:4px solid var(--olive-d);
+  border-radius:15px;padding:12px 16px;font-size:15px;font-weight:900;
+  display:inline-flex;align-items:center;justify-content:center;gap:7px;
+  box-shadow:0 4px 12px color-mix(in srgb,var(--olive) 24%,transparent);
+}
+.btn.blue{background:var(--acc);border-bottom-color:var(--acc-d);box-shadow:0 4px 12px color-mix(in srgb,var(--acc) 22%,transparent)}
+.btn.gold{background:var(--laurel);border-bottom-color:var(--laurel-d);color:#1D2820;box-shadow:0 4px 12px color-mix(in srgb,var(--laurel) 24%,transparent)}
+.btn.red{background:var(--pimiento);border-bottom-color:var(--pimiento-d);box-shadow:0 4px 12px color-mix(in srgb,var(--pimiento) 22%,transparent)}
+.btn.g{background:var(--card);color:var(--ink);border:2px solid var(--line);border-bottom-width:4px;box-shadow:none}
+.btn.g.on{background:var(--olive-b);border-color:var(--olive);color:var(--olive)}
+
+.badge-phase{
+  display:inline-flex;align-items:center;gap:6px;
+  background:var(--olive-b);color:var(--olive);border:1.5px solid color-mix(in srgb,var(--olive) 35%,transparent);
+  padding:4px 11px;border-radius:999px;font-size:12px;font-weight:900;margin-bottom:8px;
+}
+.badge-phase.rev{background:var(--laurel-b);color:var(--laurel-d);border-color:var(--laurel)}
+:root[data-theme=dark] .badge-phase.rev{color:var(--laurel)}
+
+/* ==================== INTERFAZ 1: PORTADA MEDITERRÁNEA Y ESTUDIO DE PERSONAJES ==================== */
+.welcome-hero{
+  background:linear-gradient(165deg, color-mix(in srgb,var(--olive-b) 85%,var(--card)), var(--card) 55%, color-mix(in srgb,var(--laurel-b) 82%,var(--card)));
+  border:2px solid var(--line);border-bottom-width:6px;border-radius:28px;
+  padding:24px 18px 22px;text-align:center;position:relative;overflow:hidden;
+  box-shadow:0 14px 34px color-mix(in srgb,var(--olive) 16%,transparent);
+}
+/* Arco triunfal superior y columnas dóricas laterales */
+.arch-ribbon{
+  position:absolute;top:0;left:50%;transform:translateX(-50%);
+  width:240px;height:14px;border-radius:0 0 18px 18px;
+  background:linear-gradient(90deg,var(--laurel),var(--olive),var(--pimiento),var(--laurel));
+  opacity:.85;
+}
+.temple-col{
+  position:absolute;top:18px;bottom:18px;width:26px;opacity:.38;pointer-events:none;
+  background:repeating-linear-gradient(90deg,var(--marble-d) 0 3px,transparent 3px 6px);
+  border-top:7px solid var(--marble-d);border-bottom:7px solid var(--marble-d);
+  border-radius:4px;
+}
+.temple-col.left{left:10px}.temple-col.right{right:10px}
+
+@keyframes floatLeaf{
+  0%{transform:translateY(0) rotate(0deg);opacity:0}
+  20%{opacity:.85}
+  80%{opacity:.85}
+  100%{transform:translateY(-110px) rotate(190deg);opacity:0}
+}
+.ambient-particles{position:absolute;inset:0;pointer-events:none;overflow:hidden}
+.particle{position:absolute;bottom:14px;font-size:16px;animation:floatLeaf 5.8s ease-in-out infinite}
+.particle.p1{left:12%;animation-delay:0s}.particle.p2{left:27%;animation-delay:1.5s}
+.particle.p3{right:25%;animation-delay:.8s}.particle.p4{right:11%;animation-delay:2.2s}
+.particle.p5{left:48%;animation-delay:3.1s}
+
+.stage-wrap{position:relative;z-index:2;margin:4px auto 12px;width:196px}
+.laurel-ring{
+  width:176px;height:176px;margin:0 auto;border-radius:50%;
+  background:radial-gradient(circle, var(--card) 52%, color-mix(in srgb,var(--laurel) 30%,transparent) 100%);
+  border:3.5px dashed var(--laurel);
+  display:flex;align-items:center;justify-content:center;
+  box-shadow:0 12px 28px color-mix(in srgb,var(--olive) 24%,transparent), inset 0 0 18px color-mix(in srgb,var(--laurel) 18%,transparent);
+  cursor:pointer;position:relative;transition:transform .2s;
+}
+.laurel-ring:hover{transform:scale(1.04)}
+.laurel-ring:active{transform:scale(.95)}
+.pet-hint{
+  position:absolute;bottom:6px;right:6px;background:var(--pimiento);color:#fff;
+  font-size:10px;font-weight:900;padding:2px 7px;border-radius:999px;border:2px solid var(--card);
+}
+.marble-pedestal{
+  width:146px;height:18px;margin:-9px auto 0;
+  background:linear-gradient(180deg,var(--marble),var(--marble-d));
+  border:2px solid var(--line);border-radius:11px;
+  box-shadow:0 5px 12px rgba(0,0,0,.1);
+}
+.welcome-title{margin:6px 0 4px;font-size:28px;font-weight:900;letter-spacing:-.5px;position:relative;z-index:2}
+.welcome-sub{margin:0 auto 12px;max-width:530px;color:var(--mut);font-size:15px;position:relative;z-index:2}
+.quote-pill{
+  display:inline-block;max-width:94%;padding:10px 16px;margin:0 auto 14px;
+  background:var(--card);border:2px solid var(--olive);border-bottom-width:4px;border-radius:18px;
+  font-weight:800;font-size:15px;position:relative;z-index:2;
+  box-shadow:0 6px 16px color-mix(in srgb,var(--olive) 14%,transparent);
+}
+.catchphrase-tag{
+  display:block;font-size:11.5px;font-weight:900;color:var(--pimiento);
+  text-transform:uppercase;letter-spacing:.6px;margin-bottom:3px;
+}
+
+.stats-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:8px;margin:10px 0 16px;position:relative;z-index:2}
+.stat-box{
+  background:var(--card);border:2px solid var(--line);border-bottom-width:4px;border-radius:16px;padding:10px 6px;
+}
+.stat-box b{display:block;font-size:20px;color:var(--olive)}
+.stat-box span{font-size:11.5px;color:var(--mut);font-weight:800}
+
+.cast-strip{display:grid;grid-template-columns:repeat(6,1fr);gap:7px;margin:10px 0 14px;position:relative;z-index:2}
+.cast-chip{
+  background:var(--card);border:2px solid var(--line);border-bottom-width:4px;
+  border-radius:16px;padding:8px 4px;display:flex;flex-direction:column;align-items:center;gap:3px;
+  font-size:11.5px;font-weight:900;position:relative;
+}
+.cast-chip.pick{
+  border-color:var(--olive);background:linear-gradient(180deg,var(--olive-b),var(--card));
+  transform:translateY(-3px);box-shadow:0 6px 14px color-mix(in srgb,var(--olive) 20%,transparent);
+}
+.cast-chip small{font-size:9.5px;font-weight:800;color:var(--mut)}
+.cast-trait{
+  font-size:9px;font-weight:900;color:var(--laurel-d);background:var(--laurel-b);
+  padding:1px 5px;border-radius:6px;margin-top:1px;
+}
+:root[data-theme=dark] .cast-trait{color:var(--laurel)}
+
+.anim-studio{
+  background:var(--card);border:2px solid var(--line);border-bottom-width:4px;
+  border-radius:20px;padding:15px;margin:14px 0;
+}
+.anim-grid{
+  display:grid;grid-template-columns:repeat(auto-fill,minmax(132px,1fr));
+  gap:6px;max-height:210px;overflow-y:auto;padding-right:2px;margin-top:10px;
+}
+.anim-btn{
+  padding:7px 9px;border:2px solid var(--line);border-radius:11px;
+  background:var(--bg);font-size:12px;font-weight:800;text-align:left;
+  white-space:nowrap;overflow:hidden;text-overflow:ellipsis;
+}
+.anim-btn.cur-anim{border-color:var(--pimiento);background:var(--pimiento-b);color:var(--pimiento)}
+
+.hub-actions{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:14px;position:relative;z-index:2}
+@media(max-width:520px){
+  .hub-actions{grid-template-columns:1fr}
+  .cast-strip{grid-template-columns:repeat(3,1fr)}
+  .stats-grid{grid-template-columns:repeat(2,1fr)}
+  .temple-col{display:none}
+}
+
+/* ==================== INTERFAZ 2: ESPACIO DE TRABAJO ==================== */
+.nav-subbar{display:flex;align-items:center;justify-content:space-between;gap:8px;margin-bottom:8px;flex-wrap:wrap}
+.back-btn{
+  display:inline-flex;align-items:center;gap:5px;
+  padding:7px 12px;border:2px solid var(--line);border-bottom-width:3px;
+  border-radius:12px;background:var(--card);font-size:13px;font-weight:800;color:var(--ink);
+}
+.tabs{display:flex;gap:8px;margin-bottom:12px}
+.tabs button{flex:1;padding:10px 8px;font-size:15px}
+
+/* Barra de mascota con personalidad */
+.mascot-bar{
+  display:flex;align-items:center;gap:12px;
+  background:linear-gradient(135deg,var(--card),color-mix(in srgb,var(--marble) 45%,var(--card)));
+  border:2px solid var(--line);border-bottom-width:4px;
+  border-radius:22px;padding:11px 14px;margin:8px 0 14px;
+  transition:border-color .25s,background .25s,box-shadow .25s;
+  position:relative;overflow:hidden;
+}
+.mascot-bar.tone-happy{border-color:var(--ok);background:color-mix(in srgb,var(--okb) 55%,var(--card));box-shadow:0 6px 18px color-mix(in srgb,var(--ok) 18%,transparent)}
+.mascot-bar.tone-bad{border-color:var(--bad);background:color-mix(in srgb,var(--badb) 55%,var(--card))}
+.mascot-bar.tone-nervous{border-color:var(--laurel);background:color-mix(in srgb,var(--laurel-b) 55%,var(--card))}
+.mascot-bar.tone-think{border-color:var(--olive);background:color-mix(in srgb,var(--olive-b) 45%,var(--card))}
+.mascot-avatar{
+  width:84px;height:84px;flex-shrink:0;cursor:pointer;
+  display:flex;align-items:center;justify-content:center;
+  background:radial-gradient(circle,color-mix(in srgb,var(--laurel) 18%,transparent),transparent 72%);
+  border-radius:18px;border:1.5px dashed color-mix(in srgb,var(--laurel) 45%,transparent);
+}
+.mascot-bubble{flex:1;min-width:0}
+.mascot-meta{display:flex;align-items:center;gap:6px;margin-bottom:4px;flex-wrap:wrap}
+.mascot-name{font-size:14px;font-weight:900;text-transform:uppercase;letter-spacing:.4px;color:var(--olive)}
+.mascot-role{font-size:11px;font-weight:800;color:var(--mut);background:var(--bg);padding:2px 7px;border-radius:8px}
+.mascot-anim-tag{font-size:11px;font-weight:800;color:var(--pimiento);background:var(--pimiento-b);padding:2px 7px;border-radius:8px}
+.mascot-say{font-size:15px;font-weight:700;color:var(--ink);line-height:1.35}
+
+/* Barra de vidas (10 vidas) y progreso */
+.top{display:flex;align-items:center;gap:10px;margin-bottom:8px}
+.top > button{
+  background:var(--card);border:2px solid var(--line);border-bottom-width:3px;
+  border-radius:12px;width:36px;height:36px;font-weight:900;font-size:15px;
+}
+.bar{
+  flex:1;height:14px;background:var(--marble);border:2px solid var(--line);
+  border-radius:999px;overflow:hidden;position:relative;
+}
+.bar > i{
+  display:block;height:100%;
+  background:linear-gradient(90deg,var(--olive),var(--ok));
+  transition:width .35s cubic-bezier(.34,1.56,.64,1);border-radius:999px;
+}
+.bar.rev > i{background:linear-gradient(90deg,var(--laurel),var(--pimiento))}
+.lives-pill{
+  display:inline-flex;align-items:center;gap:5px;
+  background:var(--pimiento-b);border:2px solid var(--pimiento);
+  color:var(--pimiento);font-weight:900;font-size:13.5px;
+  padding:4px 10px;border-radius:12px;white-space:nowrap;
+}
+.lives-pill.low{animation:pulseHeart .9s infinite}
+.hearts-mini{font-size:10px;letter-spacing:-1px;display:block;line-height:1}
+
+/* Tarjeta de oración y fichas interactivas */
+.card{
+  background:var(--card);border:2px solid var(--line);border-bottom-width:5px;
+  border-radius:22px;padding:18px;margin-bottom:12px;
+  box-shadow:0 6px 18px rgba(0,0,0,.04);
+}
+.sent{
+  display:flex;flex-wrap:wrap;gap:8px;padding:14px;
+  background:linear-gradient(180deg,color-mix(in srgb,var(--marble) 45%,var(--card)),var(--card));
+  border:2px solid var(--line);border-radius:18px;margin-bottom:14px;
+}
+.w-tok{
+  padding:8px 13px;border-radius:13px;font-size:18px;font-weight:900;
+  background:var(--card);border:2px solid var(--line);border-bottom-width:4px;
+  transition:all .2s cubic-bezier(.34,1.56,.64,1);
+}
+.w-tok.cur{
+  background:var(--olive-b);border-color:var(--olive);color:var(--olive);
+  transform:translateY(-3px) scale(1.04);
+  box-shadow:0 6px 14px color-mix(in srgb,var(--olive) 22%,transparent);
+}
+.w-tok.done{background:var(--okb);border-color:var(--ok);color:var(--ok-d)}
+:root[data-theme=dark] .w-tok.done{color:var(--ok)}
+.w-tok.skip{background:var(--laurel-b);border-color:var(--laurel);color:var(--laurel-d)}
+:root[data-theme=dark] .w-tok.skip{color:var(--laurel)}
+
+.lab{font-size:13px;font-weight:900;color:var(--mut);text-transform:uppercase;letter-spacing:.4px;margin:10px 0 6px}
+.opts{display:grid;grid-template-columns:1fr;gap:8px;margin-bottom:10px}
+.opt{
+  text-align:left;padding:11px 14px;border-radius:14px;
+  background:var(--bg);border:2px solid var(--line);border-bottom-width:4px;
+  font-size:14.5px;font-weight:800;display:flex;align-items:center;gap:9px;
+}
+.opt:hover:not(:disabled){border-color:var(--olive)}
+.opt.sel{
+  background:var(--olive-b);border-color:var(--olive);color:var(--olive);
+  transform:translateX(4px);
+}
+.opt .k-num{
+  width:24px;height:24px;border-radius:8px;background:var(--card);border:1.5px solid var(--line);
+  display:inline-flex;align-items:center;justify-content:center;font-size:12px;font-weight:900;flex-shrink:0;
+}
+.opt.sel .k-num{background:var(--olive);color:#fff;border-color:var(--olive)}
+
+/* Banco de palabras para traducción */
+.tr-box{
+  min-height:54px;padding:10px;border-radius:16px;
+  background:var(--bg);border:2px dashed var(--olive);
+  display:flex;flex-wrap:wrap;gap:7px;align-items:center;margin-bottom:10px;
+}
+.tr-bank{display:flex;flex-wrap:wrap;gap:7px;margin-top:8px}
+.chip{
+  padding:8px 13px;border-radius:12px;background:var(--card);
+  border:2px solid var(--line);border-bottom-width:4px;font-weight:800;font-size:15px;
+}
+.chip.used{opacity:.28;pointer-events:none}
+
+/* Banner de comprobación con opción de corregir o continuar directamente */
+.fb-banner{
+  position:fixed;left:0;right:0;bottom:0;z-index:40;
+  padding:14px 16px calc(14px + env(safe-area-inset-bottom,0px));
+  border-top:3px solid var(--line);background:var(--card);
+  box-shadow:0 -8px 26px rgba(0,0,0,.14);
+  animation:fadeSlideUp .22s ease-out;
+}
+.fb-inner{max-width:700px;margin:0 auto}
+.fb-banner.ok{background:var(--okb);border-top-color:var(--ok)}
+.fb-banner.bad{background:var(--badb);border-top-color:var(--bad)}
+.fb-title{font-size:17px;font-weight:900;margin-bottom:4px}
+.fb-desc{font-size:14px;font-weight:700;margin-bottom:10px;line-height:1.35}
+.fb-actions{display:flex;gap:8px;flex-wrap:wrap}
+.fb-actions .btn{flex:1;min-width:140px}
+
+/* ==================== FLASHCARDS CON ANIMACIÓN 3D DE VOLTEO ==================== */
+.fc-scene{
+  perspective:1100px;
+  margin:10px 0 14px;
+  cursor:pointer;
+  user-select:none;
+}
+.fc-card-3d{
+  position:relative;
+  width:100%;
+  min-height:230px;
+  transform-style:preserve-3d;
+  transition:transform .62s cubic-bezier(.34,1.35,.64,1);
+}
+.fc-card-3d.is-flipped{
+  transform:rotateY(180deg);
+}
+.fc-face{
+  position:absolute;inset:0;
+  backface-visibility:hidden;
+  -webkit-backface-visibility:hidden;
+  border-radius:22px;padding:22px 20px;
+  display:flex;flex-direction:column;justify-content:center;align-items:center;text-align:center;
+  border:2.5px solid var(--line);border-bottom-width:6px;
+  box-shadow:0 10px 24px rgba(0,0,0,.07);
+}
+.fc-front{
+  background:linear-gradient(155deg,var(--card),color-mix(in srgb,var(--laurel-b) 65%,var(--card)));
+  border-color:var(--laurel);
+}
+.fc-back{
+  background:linear-gradient(155deg,color-mix(in srgb,var(--olive-b) 75%,var(--card)),var(--card));
+  border-color:var(--olive);
+  transform:rotateY(180deg);
+}
+.fc-tag{
+  position:absolute;top:12px;left:14px;
+  font-size:11px;font-weight:900;padding:3px 9px;border-radius:999px;
+  background:var(--laurel-b);color:var(--laurel-d);
+}
+:root[data-theme=dark] .fc-tag{color:var(--laurel)}
+.fc-flip-icon{
+  position:absolute;top:12px;right:14px;
+  font-size:12px;font-weight:800;color:var(--mut);
+}
+
+/* ==================== ANIMACIONES DE PIERNAS, BRAZOS, ALAS Y CUERPO DE MASCOTAS ==================== */
+@keyframes legWalkL{0%,100%{transform:rotate(0deg)}25%{transform:rotate(-18deg) translateY(-1px)}75%{transform:rotate(13deg)}}
+@keyframes legWalkR{0%,100%{transform:rotate(0deg)}25%{transform:rotate(13deg)}75%{transform:rotate(-18deg) translateY(-1px)}}
+@keyframes legJump{0%,100%{transform:translateY(0) scaleY(1)}40%{transform:translateY(-5px) scaleY(.9)}}
+@keyframes armWave{0%,100%{transform:rotate(0deg)}35%{transform:rotate(-28deg)}70%{transform:rotate(15deg)}}
+@keyframes wingFlap{0%,100%{transform:rotate(0deg)}50%{transform:rotate(-16deg)}}
+@keyframes tailWag{0%,100%{transform:rotate(0deg)}50%{transform:rotate(14deg)}}
+@keyframes quillWrite{0%,100%{transform:rotate(0deg) translate(0,0)}50%{transform:rotate(-14deg) translate(-3px,2px)}}
+
+.leg-l{transform-origin:33px 61px;animation:legWalkL 1.7s ease-in-out infinite}
+.leg-r{transform-origin:47px 61px;animation:legWalkR 1.7s ease-in-out infinite}
+.an-happy_word .leg-l,.an-happy_hop .leg-l,.an-ecstatic_sentence .leg-l,.an-ecstatic_dance .leg-l,.an-victory_jump .leg-l,.an-victory_laurel .leg-l{animation:legJump .55s ease-out infinite}
+.an-happy_word .leg-r,.an-happy_hop .leg-r,.an-ecstatic_sentence .leg-r,.an-ecstatic_dance .leg-r,.an-victory_jump .leg-r,.an-victory_laurel .leg-r{animation:legJump .55s ease-out .1s infinite}
+.arm-r{transform-origin:56px 44px;animation:armWave 2s ease-in-out infinite}
+.wing-l{transform-origin:22px 42px;animation:wingFlap 1.9s ease-in-out infinite}
+.wing-r{transform-origin:58px 42px;animation:wingFlap 1.9s ease-in-out .2s infinite}
+.tail-wag{transform-origin:54px 55px;animation:tailWag 1.3s ease-in-out infinite}
+.quill-anim{transform-origin:56px 46px;animation:quillWrite 1.4s ease-in-out infinite}
+
+/* 34 estados de animación corporal */
+@keyframes animBreathe{0%,100%{transform:scale(1)}50%{transform:scale(1.035) translateY(-1.5px)}}
+@keyframes animBounce{0%,100%{transform:translateY(0)}45%{transform:translateY(-8px) scale(1.04)}}
+@keyframes animSpin{0%{transform:rotate(0deg) scale(1)}50%{transform:rotate(180deg) scale(1.08)}100%{transform:rotate(360deg) scale(1)}}
+@keyframes animWobble{0%,100%{transform:rotate(0deg)}25%{transform:rotate(-8deg)}75%{transform:rotate(8deg)}}
+@keyframes animTilt{0%,100%{transform:rotate(0deg)}50%{transform:rotate(11deg) translateY(-2px)}}
+@keyframes animShiver{0%,100%{transform:translateX(0)}25%{transform:translateX(-3px)}75%{transform:translateX(3px)}}
+@keyframes animSquish{0%,100%{transform:scale(1,1)}40%{transform:scale(1.14,.86) translateY(3px)}75%{transform:scale(.94,1.08) translateY(-4px)}}
+
+.an-idle_breathe,.an-idle_blink,.an-idle_wink,.an-idle_look{animation:animBreathe 2.8s ease-in-out infinite}
+.an-idle_curious,.an-thinking_tilt,.an-thinking_ponder,.an-thinking_chin,.an-thinking_scan{animation:animTilt 2.2s ease-in-out infinite}
+.an-happy_word,.an-happy_hop,.an-happy_nod,.an-happy_sparkle,.an-pet_wave,.an-pet_cheer{animation:animBounce .75s ease-in-out infinite}
+.an-ecstatic_sentence,.an-ecstatic_dance,.an-ecstatic_cheer,.an-victory_laurel,.an-victory_jump,.an-victory_fanfare{animation:animBounce .55s ease-in-out infinite}
+.an-ecstatic_spin,.an-victory_spin{animation:animSpin 1.1s ease-in-out}
+.an-pet_boop,.an-pet_giggle{animation:animSquish .55s ease-out}
+.an-sad_miss,.an-sad_droop,.an-sad_teardrop,.an-sad_sigh,.an-defeat_slump,.an-defeat_dizzy{animation:animWobble 2.4s ease-in-out infinite}
+.an-nervous_sweat,.an-nervous_peek,.an-nervous_shake{animation:animShiver .35s ease-in-out infinite}
+
+/* Confeti celebratorio */
+@keyframes confettiFall{
+  0%{transform:translateY(-20px) rotate(0deg) scale(.8);opacity:1}
+  100%{transform:translateY(140px) rotate(360deg) scale(1.1);opacity:0}
+}
+.confetti-layer{position:fixed;top:60px;left:0;right:0;pointer-events:none;z-index:60;display:flex;justify-content:space-around}
+.confetti-piece{font-size:22px;animation:confettiFall 1.4s ease-out forwards}
+
+/* Utilidades de estudio personal y literatura */
+.tag-btn{
+  padding:6px 11px;border-radius:10px;background:var(--bg);
+  border:2px solid var(--line);font-size:12.5px;font-weight:800;
+}
+.tag-btn.on{background:var(--olive-b);border-color:var(--olive);color:var(--olive)}
+input[type=text],textarea{
+  width:100%;padding:10px 12px;border-radius:13px;border:2px solid var(--line);
+  background:var(--bg);color:var(--ink);font-family:inherit;font-size:15px;font-weight:700;
+}
+.lit-sec{
+  background:var(--card);border:2px solid var(--line);border-bottom-width:4px;
+  border-radius:18px;padding:14px;margin-bottom:10px;
+}
+.lit-sec h4{margin:0 0 6px;color:var(--olive);font-size:16px}
+.lit-sec ul{margin:0;padding-left:18px;font-size:14px}
+.lit-sec li{margin-bottom:4px}
+
+/* ==================== ÁRBOL DE FRUTOS ==================== */
+.tabs{flex-wrap:wrap}.tabs button{min-width:46%}
+@media(min-width:560px){.tabs button{min-width:0}}
+.tree-wrap{position:relative;width:100%;max-width:460px;margin:12px auto 0;aspect-ratio:100/125}
+.ol-br{fill:none;stroke:#7A5233;stroke-linecap:round}.ol-bk{fill:#8B5E3C}.ol-bd{fill:none;stroke:#4E331D;stroke-linecap:round;opacity:.5}.ol-k{fill:#2E1D0E}
+.ol-L0{fill:var(--olive-d)}.ol-L1{fill:var(--olive)}.ol-L2{fill:#B5CC98;opacity:.8}.ol-g{fill:none;stroke:var(--olive);stroke-width:.7;stroke-linecap:round}
+.ol-sway{transform-box:fill-box;transform-origin:50% 100%;animation:olSway 6s ease-in-out infinite alternate}
+@keyframes olSway{to{transform:rotate(.8deg)}}
+@media(prefers-reduced-motion:reduce){.ol-sway{animation:none}}
+#loader{position:fixed;inset:0;z-index:999;display:flex;flex-direction:column;align-items:center;justify-content:flex-end;background:var(--bg);overflow:hidden;transition:opacity .6s;cursor:pointer}
+#loader.out{opacity:0;pointer-events:none}
+#loader .scene{position:absolute;inset:0;width:100%;height:100%}
+#loader .cast{position:relative;display:flex;justify-content:center;flex-wrap:wrap;gap:4px 6px;max-width:480px;padding:0 10px}
+#loader .cm{text-align:center;animation:ldUp .7s cubic-bezier(.34,1.56,.64,1) both}
+#loader .cm b{display:block;font-size:11px;margin-top:-6px;background:var(--card);border-radius:8px;padding:0 7px}
+#loader .ld-box{position:relative;width:min(340px,92vw);text-align:center;margin-top:10px;padding:12px 18px calc(16px + env(safe-area-inset-bottom,0px));border-radius:22px 22px 0 0;background:color-mix(in srgb,var(--card) 86%,transparent)}
+#loader h1{margin:0;font-size:26px;color:var(--olive-d)}
+.ld-bar{height:12px;border-radius:8px;background:var(--marble);border:2px solid var(--marble-d);margin:8px 0;overflow:hidden}
+.ld-bar i{display:block;height:100%;width:0;background:linear-gradient(90deg,var(--olive),var(--laurel));animation:ldBar 3.2s ease-out forwards}
+@keyframes ldBar{to{width:100%}}@keyframes ldUp{from{opacity:0;transform:translateY(40px) scale(.7)}}@keyframes ldSpin{to{transform:rotate(360deg)}}
+.acct-bg{position:fixed;inset:0;z-index:998;background:rgba(0,0,0,.45);display:flex;align-items:center;justify-content:center;padding:18px}
+.acct-card{background:var(--card);color:var(--ink);border-radius:20px;padding:18px;max-width:380px;width:100%;box-shadow:0 10px 40px rgba(0,0,0,.35)}
+.tree-wrap svg.bg{position:absolute;inset:0;width:100%;height:100%;pointer-events:none}
+.tb-ground{fill:var(--marble-d)}.tb-trunk{fill:#8B5E3C}
+.tb-c1{fill:var(--olive-d)}.tb-c2{fill:var(--olive)}.tb-c3{fill:var(--olive);opacity:.8}
+.tb-path{fill:none;stroke:var(--laurel);stroke-width:2;stroke-dasharray:2 4;opacity:.7;vector-effect:non-scaling-stroke}
+.fruit{position:absolute;width:52px;height:52px;margin:-26px 0 0 -26px;padding:0;border-radius:50%;border:3px solid var(--card);background:var(--card);font-size:27px;line-height:1;display:flex;align-items:center;justify-content:center;box-shadow:0 3px 0 rgba(0,0,0,.2)}
+.fruit .st{position:absolute;top:100%;margin-top:2px;font-size:10.5px;font-weight:900;background:var(--card);color:var(--ink);border-radius:8px;padding:0 6px;white-space:nowrap}
+.fruit.lock{filter:grayscale(1);opacity:.7}
+.fruit.open{animation:fruitGlow 1.8s ease-out infinite}
+.fruit.done{border-color:var(--laurel)}
+.fruit.sel{outline:3px solid var(--acc);outline-offset:2px}
+@keyframes fruitGlow{0%{box-shadow:0 3px 0 rgba(0,0,0,.2),0 0 0 0 var(--laurel)}100%{box-shadow:0 3px 0 rgba(0,0,0,.2),0 0 0 14px transparent}}
+@media(prefers-reduced-motion:reduce){.fruit.open{animation:none}}
+.badges{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin-top:6px}
+.bdg{border:2px solid var(--line);border-radius:12px;padding:8px 4px;text-align:center;font-size:11.5px;font-weight:800;color:var(--mut);opacity:.65}
+.bdg span{display:block;font-size:22px;margin-bottom:2px}
+.bdg.on{opacity:1;color:var(--ink);border-color:var(--laurel);background:var(--laurel-b)}
+
+/* ==================== EFECTOS 3D ==================== */
+@keyframes fadeSlideUp{from{opacity:0;transform:perspective(900px) translateY(14px) rotateX(-7deg)}to{opacity:1;transform:none}}
+@keyframes popIn{0%{opacity:0;transform:perspective(900px) rotateY(-75deg) scale(.8)}70%{transform:perspective(900px) rotateY(8deg) scale(1.03)}100%{opacity:1;transform:none}}
+@keyframes confettiFall{
+  0%{transform:translateY(-20px) rotate3d(1,1,0,0deg) scale(.8);opacity:1}
+  100%{transform:translateY(150px) rotate3d(1,1,.4,900deg) scale(1.1);opacity:0}
+}
+.tilt{transition:transform .28s ease-out;will-change:transform}
+.tilt.moving{transition:transform .06s linear}
+.fc-scene.in-next{animation:fcInNext .55s cubic-bezier(.22,1,.36,1)}
+.fc-scene.in-prev{animation:fcInPrev .55s cubic-bezier(.22,1,.36,1)}
+@keyframes fcInNext{from{opacity:0;transform:perspective(1100px) rotateY(80deg) translateX(50px)}to{opacity:1;transform:none}}
+@keyframes fcInPrev{from{opacity:0;transform:perspective(1100px) rotateY(-80deg) translateX(-50px)}to{opacity:1;transform:none}}
+.fc-face{transition:box-shadow .3s}
+.fc-scene:hover .fc-face{box-shadow:0 18px 34px rgba(0,0,0,.16)}
+.tree-wrap{transform-style:preserve-3d}
+.tree-wrap svg.bg+svg.bg{transform:translateZ(14px)}
+.fruit{transform:translateZ(36px)}
+.fruit:hover:not(:disabled){transform:translateZ(36px) translateY(-3px)}
+.fruit:active:not(:disabled){transform:translateZ(36px) scale(.93)}
+.fruit .em{display:inline-block}
+.fruit.open .em,.fruit.done .em{animation:fruitSway 3.2s ease-in-out infinite}
+@keyframes fruitSway{0%,100%{transform:perspective(160px) rotateY(-22deg) rotateZ(-4deg)}50%{transform:perspective(160px) rotateY(22deg) rotateZ(4deg)}}
+.fruit.spin3d .em{animation:coinSpin .9s cubic-bezier(.3,1.3,.5,1)}
+@keyframes coinSpin{0%{transform:perspective(160px) rotateY(0) scale(1)}50%{transform:perspective(160px) rotateY(540deg) scale(1.5)}100%{transform:perspective(160px) rotateY(720deg) scale(1)}}
+.laurel-ring.spin3d{animation:ringSpin .95s cubic-bezier(.3,1.2,.5,1)}
+@keyframes ringSpin{from{transform:perspective(700px) rotateY(0)}to{transform:perspective(700px) rotateY(720deg)}}
+.opt.spin3d{animation:optFlip .6s ease}
+@keyframes optFlip{0%{transform:perspective(600px) rotateX(0)}50%{transform:perspective(600px) rotateX(180deg) scale(1.03)}100%{transform:perspective(600px) rotateX(360deg)}}
+.tr-box .chip:last-child{animation:chipFlip .38s cubic-bezier(.34,1.4,.64,1)}
+@keyframes chipFlip{from{opacity:0;transform:perspective(400px) rotateX(-95deg)}to{opacity:1;transform:none}}
+.bdg3d{perspective:520px;height:86px;cursor:pointer}
+.bdg-in{position:relative;width:100%;height:100%;transform-style:preserve-3d;transition:transform .6s cubic-bezier(.34,1.4,.64,1)}
+.bdg-in.is-flipped{transform:rotateY(180deg)}
+.bdg3d .bdg-f{position:absolute;inset:0;backface-visibility:hidden;-webkit-backface-visibility:hidden;display:flex;flex-direction:column;align-items:center;justify-content:center;background:var(--card)}
+.bdg3d .bdg.on.bdg-f{background:var(--laurel-b)}
+.bdg3d .bdg-b{transform:rotateY(180deg);font-size:10.5px;line-height:1.25;padding:4px}
+@media(prefers-reduced-motion:reduce){.fruit.open .em,.fruit.done .em{animation:none}.tilt{transition:none}}
+
+/* ==================== PANTALLA FINAL CON MASCOTAS ==================== */
+.end-scene{border-radius:26px;padding:16px 14px 18px;text-align:center;position:relative;overflow:hidden;margin-top:6px}
+.end-scene.win{background:#FFC800;color:#1D2820}
+.end-scene.lose{background:#002B5C;color:#fff}
+.end-scene.choice{background:var(--card);border:3px solid var(--olive);color:var(--ink)}
+.end-card{background:#fff;color:#1D2820;border-radius:24px 72px 24px 24px;padding:18px 12px 14px;box-shadow:0 6px 0 rgba(0,0,0,.12)}
+.end-h{margin:4px 0 10px;font-size:26px;line-height:1.15;font-weight:900}
+.end-bubble{display:inline-block;max-width:92%;position:relative;border:2.5px solid currentColor;border-radius:16px;padding:10px 14px;font-weight:800;font-size:14.5px;line-height:1.35;margin-bottom:14px;opacity:.95}
+.end-bubble::after{content:"";position:absolute;left:50%;bottom:-9px;width:14px;height:14px;background:inherit;border:solid currentColor;border-width:0 2.5px 2.5px 0;transform:translateX(-50%) rotate(45deg);background:var(--bubblebg,transparent)}
+.end-card .end-bubble{--bubblebg:#fff;border-color:#DCD5C2}
+.end-scene.lose .end-bubble{border-color:rgba(255,255,255,.45);--bubblebg:#002B5C}
+.end-scene.choice .end-bubble{border-color:var(--line);--bubblebg:var(--card)}
+.end-stage{position:relative;width:230px;height:230px;margin:0 auto}
+.end-mascot{position:absolute;left:50%;top:6px;transform:translateX(-50%);z-index:2;animation:endIn .9s cubic-bezier(.3,1.4,.5,1)}
+@keyframes endIn{from{opacity:0;transform:translateX(-50%) perspective(700px) rotateY(-540deg) scale(.4)}to{opacity:1;transform:translateX(-50%) perspective(700px) rotateY(0) scale(1)}}
+.end-base{position:absolute;left:50%;bottom:6px;width:150px;height:34px;transform:translateX(-50%);background:#A65F00;border-radius:10px 10px 14px 14px;box-shadow:inset 0 -8px 0 #8A4B00}
+.end-spot{position:absolute;left:50%;bottom:8px;width:190px;height:46px;transform:translateX(-50%);border-radius:50%;background:rgba(127,127,127,.28)}
+.end-scene.lose .end-spot{background:rgba(255,255,255,.14)}
+.end-name{font-size:12px;font-weight:900;opacity:.75;margin:6px 0 10px;letter-spacing:.03em}
+.sp{position:absolute;width:14px;height:14px;background:#FFE066;transform:rotate(45deg);border-radius:3px;animation:twinkle 1.6s ease-in-out infinite;z-index:1}
+.sp.s1{left:8%;top:18%}.sp.s2{right:6%;top:36%;animation-delay:.5s;width:18px;height:18px}.sp.s3{right:20%;top:6%;animation-delay:1s;width:10px;height:10px}
+@keyframes twinkle{0%,100%{opacity:.25;transform:rotate(45deg) scale(.6)}50%{opacity:1;transform:rotate(45deg) scale(1.2)}}
+.tear{position:absolute;z-index:3;left:43%;top:36%;font-size:20px;animation:tearFall 1.5s ease-in infinite}
+.tear.t2{left:58%;animation-delay:.7s}
+@keyframes tearFall{0%{opacity:0;transform:translateY(0)}20%{opacity:1}100%{opacity:0;transform:translateY(70px)}}
+.end-chips{display:flex;gap:8px;justify-content:center;flex-wrap:wrap;margin:6px 0 10px}
+.end-chip{background:rgba(255,255,255,.9);color:#1D2820;border-radius:999px;padding:5px 12px;font-weight:900;font-size:13.5px;box-shadow:0 2px 0 rgba(0,0,0,.15)}
+.end-chip.gold{color:#B07400;letter-spacing:2px}
+.end-scene.choice .end-chip{background:var(--marble);color:var(--ink)}
+.end-note{margin:4px 0 8px;font-weight:800;font-size:14px}
+.go-btn{display:block;width:100%;margin-top:8px;padding:16px;border:0;border-radius:16px;background:#8ED12E;color:#16330A;font-weight:900;font-size:17px;letter-spacing:.09em;text-transform:uppercase;box-shadow:0 5px 0 #5A9A12}
+.go-btn:active:not(:disabled){transform:translateY(4px);box-shadow:0 1px 0 #5A9A12}
+.go-sec{display:block;width:100%;margin-top:10px;padding:12px;border-radius:14px;border:2.5px solid currentColor;background:transparent;color:inherit;font-weight:900;font-size:14.5px}
+@media(prefers-reduced-motion:reduce){.sp,.tear,.end-mascot{animation:none}}
+</style>
+</head>
+<body>
+<div id="confettiHost"></div>
+<main>
+  <div class="meander-bar"></div>
+  <div class="hdr">
+    <button class="brand" data-a="goWelcome" title="Volver a la portada de Olivius">
+      <span class="brand-dot"></span>
+      <span>Olivius Latín</span>
+    </button>
+    <div class="hdr-tools">
+      <span class="pill-stat" id="xpBadge">⭐ 0 XP</span>
+      <button class="icon-btn" id="ifaceBtn" data-a="toggleIface" title="Cambiar interfaz">🏛️ Portada</button>
+      <button class="icon-btn" id="sndBtn" data-a="toggleSnd" title="Sonido" aria-label="Sonido">🔊</button>
+      <button class="icon-btn" id="thmBtn" data-a="toggleThm" title="Tema" aria-label="Tema">🌓</button>
+    </div>
+  </div>
+
+  <div id="iface1"></div>
+  <div id="iface2"></div>
+</main>
+
+<script>
+const $=s=>document.querySelector(s);
+const sh=a=>{const b=[...a];for(let i=b.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[b[i],b[j]]=[b[j],b[i]];}return b;};
+
+/* ==================== ESTADO PERSISTENTE ==================== */
+const STORE_KEY="olivius_latin_definitive_v1";
+const lsGet=k=>{try{return localStorage.getItem(k);}catch(e){return null;}};
+const lsSet=(k,v)=>{try{localStorage.setItem(k,v);}catch(e){}};
+let stats=null;
+try{stats=JSON.parse(lsGet(STORE_KEY)||"null");}catch(e){stats=null;}
+stats=Object.assign({xp:0,sessions:0,streak:0,fcDone:[],customNotes:[],tree:{},done:{},tot:0,hit:0,last:""},stats||{});
+const saveStats=()=>{lsSet(STORE_KEY,JSON.stringify(stats));if(window.cloudPush)cloudPush();};
+
+let iface="welcome"; // "welcome" | "work"
+let tab="p";         // "p" | "lit" | "m"
+let snd=true;
+let thm=lsGet("olivius_thm")||"auto";
+let selectedMascotOverride=null;
+let currentAnim="idle_breathe";
+let currentQuoteIdx=0;
+
+const ANIM_LIST=[
+  "idle_breathe","idle_blink","idle_wink","idle_look","idle_curious",
+  "thinking_ponder","thinking_chin","thinking_scan","thinking_tilt",
+  "happy_word","happy_hop","happy_nod","happy_sparkle",
+  "ecstatic_sentence","ecstatic_dance","ecstatic_spin","ecstatic_cheer",
+  "sad_miss","sad_droop","sad_teardrop","sad_sigh",
+  "nervous_sweat","nervous_peek","nervous_shake",
+  "victory_laurel","victory_jump","victory_spin","victory_fanfare",
+  "defeat_slump","defeat_dizzy",
+  "pet_boop","pet_wave","pet_giggle","pet_cheer"
+];
+
+/* ==================== SONIDOS SINTÉTICOS WEB AUDIO ==================== */
+const SFX=(()=>{
+  let ctx=null;
+  const play=(freqs,dur=0.11,type="triangle")=>{
+    if(!snd)return;
+    try{
+      ctx=ctx||new(window.AudioContext||window.webkitAudioContext)();
+      freqs.forEach((f,idx)=>{
+        const o=ctx.createOscillator(),g=ctx.createGain();
+        o.type=type;o.frequency.value=f;
+        g.gain.setValueAtTime(0.08,ctx.currentTime+idx*0.07);
+        g.gain.exponentialRampToValueAtTime(0.001,ctx.currentTime+idx*0.07+dur);
+        o.connect(g);g.connect(ctx.destination);
+        o.start(ctx.currentTime+idx*0.07);
+        o.stop(ctx.currentTime+idx*0.07+dur+0.02);
+      });
+    }catch(e){}
+  };
+  return{
+    tap:()=>play([520],0.06,"sine"),
+    flip:()=>play([420,630],0.08,"sine"),
+    animSwitch:()=>play([480,620],0.07,"triangle"),
+    okWord:()=>play([523,659,784],0.11,"triangle"),
+    okSent:()=>play([523,659,784,1046],0.14,"triangle"),
+    bad:()=>play([260,210],0.16,"sawtooth"),
+    fanfare:()=>play([523,659,784,1046,1318],0.16,"triangle")
+  };
+})();
+
+/* ==================== 6 PERSONAJES CON PERSONALIDAD Y PIERNAS DONDE TIENE LÓGICA ==================== */
+const MASCOTS={
+  olivius:{
+    id:"olivius",
+    name:"Olivius",
+    role:"Aceituna Anfitriona · Guía Principal",
+    trait:"Jovial y gourmet",
+    catchphrase:"«¡Per olivam ad astra!»",
+    quotes:{
+      idle:[
+        "¡Salve, amice! Soy Olivius: con mis sandalias romanas (caligae) y mi corazón de pimiento asado te guiaré por el latín.",
+        "Tienes 10 vidas por sesión: si fallas una palabra, puedes corregirla al momento o seguir adelante sin frenar tu ritmo."
+      ],
+      thinking:[
+        "Hmm, déjame ajustar mi monóculo dorado... observa el enunciado completo y la desinencia.",
+        "¿Concuerda en género, número y caso? ¡Saborea cada terminación como una aceituna de la Bética!"
+      ],
+      happy_word:[
+        "¡Optime! ¡Mis sandalias romanas hasta dan saltos de alegría!",
+        "¡Euge! Enunciado morfológico y función sintáctica clavados."
+      ],
+      ecstatic_sentence:[
+        "¡Io triumphe! ¡Qué traducción tan digna del mismísimo Senado romano!",
+        "¡Bene fecisti! Ni Cicerón en el Foro lo habría expresado con más elegancia."
+      ],
+      sad_miss:[
+        "¡Eheu, por Baco! Mira el enunciado correcto: puedes reintentarlo ahora o avanzar al siguiente paso.",
+        "No te apures: hasta los mejores gramáticos de Roma tropezaban con algún ablativo."
+      ],
+      nervous_low:[
+        "¡Cave! Quedan pocas vidas en nuestra ánfora, ¡pisemos con pies de plomo!",
+        "¡Atención! Concentración máxima de senador antes de votar."
+      ],
+      victory:[
+        "¡Victoria absoluta! Ponte la corona de laurel conmigo: sesión y repaso general superados.",
+        "¡Ave, magister! Has conquistado toda la sesión con honores."
+      ],
+      defeat:[
+        "¡Macte animo! Tómate un respiro mediterráneo y vuelve a la arena gramatical."
+      ]
+    }
+  },
+  lupilla:{
+    id:"lupilla",
+    name:"Lupilla",
+    role:"Lobita Romana · Casos y Declinaciones",
+    trait:"Rastreadora incansable",
+    catchphrase:"«¡Aúú, el genitivo nunca miente!»",
+    quotes:{
+      idle:[
+        "¡Aúú! Soy Lupilla: con mi túnica blanca y mis sandalias rastreo nominativos, acusativos y ablativos.",
+        "El secreto está en el genitivo del enunciado: ahí huelo al instante a qué declinación pertenece."
+      ],
+      thinking:[
+        "*Orejas atentas y cola inquieta* ¿Es sujeto en nominativo o complemento directo en acusativo?",
+        "Olfateo una concordancia clave entre sustantivo y adjetivo..."
+      ],
+      happy_word:[
+        "¡Aúú, qué buen olfato! Caso y función cazados a la primera.",
+        "¡Magnífico! Has seguido el rastro de la desinencia como una auténtica loba capitolina."
+      ],
+      ecstatic_sentence:[
+        "¡Lupa Romana aprobavit! Oración traducida sin perder ni una huella.",
+        "¡Aúú de gloria! Dominas los casos de esta oración."
+      ],
+      sad_miss:[
+        "¡Grrr, se escapó por un pelo! Puedes volver a intentarlo o seguir rastreando la siguiente palabra.",
+        "Fíjate bien en el genitivo del enunciado para no confundir la declinación."
+      ],
+      nervous_low:[
+        "¡Orejas alerta! Nos quedan muy pocas vidas, mira dos veces antes de saltar."
+      ],
+      victory:[
+        "¡Aúú triunfal! Has completado toda la sesión con garra romana."
+      ],
+      defeat:[
+        "La loba romana siempre se sacude el polvo del camino y vuelve a empezar."
+      ]
+    }
+  },
+  bubo:{
+    id:"bubo",
+    name:"Bubo",
+    role:"Búho de Minerva · Subordinadas",
+    trait:"Erudito filosófico",
+    catchphrase:"«¡Sapientia et coniunctio!»",
+    quotes:{
+      idle:[
+        "¡Ululú! Soy Bubo, el búho erudito de Minerva. Mis gafas de oro no pierden ni un nexo ni un subjuntivo.",
+        "Observa siempre si la conjunción rige indicativo o subjuntivo antes de emitir tu juicio."
+      ],
+      thinking:[
+        "*Acomoda sus gafas redondas* ¿Qué relación lógica establece este nexo o relativo?",
+        "Analicemos el modo y el tiempo del verbo subordinado con rigor filosófico."
+      ],
+      happy_word:[
+        "¡Sapienter! La mismísima diosa Minerva aplaudiría ese análisis.",
+        "¡Brillante deducción! Has encajado la pieza clave de la subordinada."
+      ],
+      ecstatic_sentence:[
+        "¡Sublime! Has articulado la oración principal y la subordinada con precisión de sabio.",
+        "¡Doctissime! Traducción impecable digna de la Biblioteca de Alejandría."
+      ],
+      sad_miss:[
+        "¡Uh-oh! Revisa si el verbo va en indicativo o subjuntivo. Puedes corregir ahora o continuar.",
+        "Toda sabiduría nace de examinar con calma nuestros propios errores."
+      ],
+      nervous_low:[
+        "¡Ojos bien abiertos tras las gafas! Quedan pocas vidas en juego."
+      ],
+      victory:[
+        "¡Sabiduría conquistada! Sesión y repaso general superados."
+      ],
+      defeat:[
+        "Incluso en la Academia de Atenas se repasa tras caer la noche."
+      ]
+    }
+  },
+  aquila:{
+    id:"aquila",
+    name:"Aquila",
+    role:"Águila Legionaria · Participios e Infinitivos",
+    trait:"Centurión disciplinado",
+    catchphrase:"«¡Veni, vidi, declinavi!»",
+    quotes:{
+      idle:[
+        "¡Salve, legionario! Con mi penacho de centurión y mis grebas doradas dominaremos participios y deponentes.",
+        "Recuerda: los verbos deponentes visten armadura pasiva pero luchan con significado activo."
+      ],
+      thinking:[
+        "*Vista de águila* ¿Es un ablativo absoluto o una oración de infinitivo con sujeto en acusativo?",
+        "Inspecciona el enunciado completo del verbo para detectar participios o gerundivos."
+      ],
+      happy_word:[
+        "¡En el centro del escudo! Forma verbal y función resueltas con disciplina.",
+        "¡Firme en filas! Análisis de auténtico centurión."
+      ],
+      ecstatic_sentence:[
+        "¡Veni, vidi, vici! Oración conquistada sin vacilar.",
+        "¡Gloria a la legión! Traducción digna de un triunfo en Roma."
+      ],
+      sad_miss:[
+        "¡Atención en la formación! Revisa la voz o el carácter deponente. Puedes reintentar o avanzar.",
+        "Comprueba el enunciado completo antes de cargar de nuevo."
+      ],
+      nervous_low:[
+        "¡Escudos arriba! Pocas vidas restantes en el campo de batalla."
+      ],
+      victory:[
+        "¡Triunfo en el Foro Romano! Has vencido en toda la sesión."
+      ],
+      defeat:[
+        "Reagrupa tus cohortes y vuelve a intentarlo con honor."
+      ]
+    }
+  },
+  thespis:{
+    id:"thespis",
+    name:"Thespis",
+    role:"Máscara Clásica · Teatro y Épica",
+    trait:"Teatral y dramático",
+    catchphrase:"«¡Acta est fabula, plaudite!»",
+    quotes:{
+      idle:[
+        "¡Arriba el telón! Gira las flashcards en 3D o pon a prueba tu memoria en el quiz de literatura latina.",
+        "Desde los fescennini y Plauto hasta Ennio y la inmortal Eneida de Virgilio."
+      ],
+      thinking:[
+        "*Cambia de gesto dramático* ¿Pertenece al teatro romano o a la épica de Virgilio y Ennio?"
+      ],
+      happy_word:[
+        "¡Aplausos en toda la cávea! Respuesta digna de estreno en Roma.",
+        "¡Bravo! Conoces el guion literario al dedillo."
+      ],
+      ecstatic_sentence:[
+        "¡Ovación cerrada en el Teatro de Pompeyo! Qué dominio del temario."
+      ],
+      sad_miss:[
+        "¡Telón rápido! Gira la flashcard o revisa los apuntes para fijar ese dato."
+      ],
+      nervous_low:[
+        "¡Último acto! Concentración teatral máxima."
+      ],
+      victory:[
+        "¡Éxito apoteósico en escena!"
+      ],
+      defeat:[
+        "Ensayemos de nuevo ese pasaje."
+      ]
+    }
+  },
+  scriba:{
+    id:"scriba",
+    name:"Scriba",
+    role:"Pergamino y Cálamo · Mi análisis",
+    trait:"Calígrafo meticuloso",
+    catchphrase:"«¡Scripta manent!»",
+    quotes:{
+      idle:[
+        "*Moja el cálamo en tinta* Escribe cualquier oración en latín, divídela y guarda tus propios análisis.",
+        "Todo lo que anotes en tu pergamino quedará guardado en tu archivo personal."
+      ],
+      thinking:[
+        "*El cálamo se desliza* Anota la morfología con enunciado y su función sintáctica."
+      ],
+      happy_word:[
+        "¡Caligrafía impecable en el papiro!"
+      ],
+      ecstatic_sentence:[
+        "¡Oración sellada con lacre rojo y guardada en tu cuaderno!"
+      ],
+      sad_miss:[
+        "Escribe o divide primero una oración para empezar a transcribir."
+      ],
+      nervous_low:[
+        "¡Tinta fresca preparada!"
+      ],
+      victory:[
+        "¡Pergamino completado con maestría!"
+      ],
+      defeat:[
+        "Vuelve a intentarlo."
+      ]
+    }
+  }
+};
+
+function getActiveMascot(){
+  if(selectedMascotOverride && MASCOTS[selectedMascotOverride]) return MASCOTS[selectedMascotOverride];
+  if(iface==="work"){
+    if(tab==="lit") return MASCOTS.thespis;
+    if(tab==="m") return MASCOTS.scriba;
+    if(L){
+      const s=L.phase==="review" ? L.q[L.revQueue[L.revPos]?.sentIdx] : L.q[L.i];
+      if(s){
+        if(s.c==="bas") return MASCOTS.lupilla;
+        if(s.c==="sub") return MASCOTS.bubo;
+        if(s.c==="par") return MASCOTS.aquila;
+      }
+    }
+  }
+  return MASCOTS.olivius;
+}
+
+function animToQuoteBucket(an){
+  if(an.startsWith("thinking_"))return "thinking";
+  if(an.startsWith("happy_")||an.startsWith("pet_"))return "happy_word";
+  if(an.startsWith("ecstatic_"))return "ecstatic_sentence";
+  if(an.startsWith("sad_"))return "sad_miss";
+  if(an.startsWith("nervous_"))return "nervous_low";
+  if(an.startsWith("victory_"))return "victory";
+  if(an.startsWith("defeat_"))return "defeat";
+  return "idle";
+}
+
+function triggerAnim(an){
+  currentAnim=an;
+  currentQuoteIdx++;
+}
+
+/* ==================== RENDER SVG DE PERSONAJES (CON PIERNAS DONDE TIENE LÓGICA) ==================== */
+function renderCharacterSVG(id, animName, size=68){
+  const cls="an-"+animName;
+  const isHappy=animName.startsWith("happy_")||animName.startsWith("ecstatic_")||animName.startsWith("victory_")||animName.startsWith("pet_");
+  const isBad=animName.startsWith("sad_")||animName.startsWith("defeat_");
+  const isNervous=animName.startsWith("nervous_");
+  const isThink=animName.startsWith("thinking_");
+
+  const eyes = animName==="idle_wink" || animName==="pet_boop"
+    ? `<path d="M27 33 Q31 28 35 33" fill="none" stroke="#1E2A22" stroke-width="2.8" stroke-linecap="round"/>
+       <circle cx="49" cy="32" r="3.2" fill="#1E2A22"/><circle cx="50" cy="31" r="1.1" fill="#fff"/>`
+    : isHappy
+    ? `<path d="M27 33 Q31 27 35 33" fill="none" stroke="#1E2A22" stroke-width="2.8" stroke-linecap="round"/>
+       <path d="M45 33 Q49 27 53 33" fill="none" stroke="#1E2A22" stroke-width="2.8" stroke-linecap="round"/>`
+    : animName.startsWith("defeat_")
+    ? `<path d="M28 29 L34 35 M34 29 L28 35" stroke="#1E2A22" stroke-width="2.5" stroke-linecap="round"/>
+       <path d="M46 29 L52 35 M52 29 L46 35" stroke="#1E2A22" stroke-width="2.5" stroke-linecap="round"/>`
+    : isBad
+    ? `<circle cx="31" cy="33" r="3" fill="#1E2A22"/><circle cx="49" cy="33" r="3" fill="#1E2A22"/>
+       <path d="M26 28 L35 30" stroke="#1E2A22" stroke-width="2.3" stroke-linecap="round"/>
+       <path d="M54 28 L45 30" stroke="#1E2A22" stroke-width="2.3" stroke-linecap="round"/>
+       ${animName==="sad_teardrop"?`<path d="M25 37 Q22 43 25 46 Q28 43 25 37 Z" fill="#4DA3FF"/>`:""}`
+    : isNervous
+    ? `<circle cx="31" cy="32" r="4.3" fill="#fff" stroke="#1E2A22" stroke-width="2"/><circle cx="31" cy="32" r="1.8" fill="#1E2A22"/>
+       <circle cx="49" cy="32" r="4.3" fill="#fff" stroke="#1E2A22" stroke-width="2"/><circle cx="49" cy="32" r="1.8" fill="#1E2A22"/>
+       ${animName==="nervous_sweat"?`<path d="M59 20 Q62 26 59 29 Q56 26 59 20 Z" fill="#4DA3FF"/>`:""}`
+    : isThink
+    ? `<circle cx="32" cy="31" r="3" fill="#1E2A22"/><circle cx="50" cy="31" r="3" fill="#1E2A22"/>
+       <path d="M27 26 Q31 24 35 26" fill="none" stroke="#1E2A22" stroke-width="2.2" stroke-linecap="round"/>
+       <path d="M45 25 Q49 22 53 25" fill="none" stroke="#1E2A22" stroke-width="2.2" stroke-linecap="round"/>`
+    : `<circle cx="31" cy="32" r="3.2" fill="#1E2A22"/><circle cx="49" cy="32" r="3.2" fill="#1E2A22"/>
+       <circle cx="32" cy="31" r="1.1" fill="#fff"/><circle cx="50" cy="31" r="1.1" fill="#fff"/>`;
+
+  const mouth = isHappy
+    ? `<path d="M34 40 Q40 48 46 40 Z" fill="#C93B2B" stroke="#1E2A22" stroke-width="2"/>`
+    : isBad
+    ? `<path d="M34 45 Q40 39 46 45" fill="none" stroke="#1E2A22" stroke-width="2.5" stroke-linecap="round"/>`
+    : isNervous
+    ? `<path d="M34 43 Q37 41 40 43 Q43 45 46 43" fill="none" stroke="#1E2A22" stroke-width="2.3" stroke-linecap="round"/>`
+    : isThink
+    ? `<circle cx="42" cy="42" r="2.4" fill="#1E2A22"/>`
+    : `<path d="M35 40 Q40 45 45 40" fill="none" stroke="#1E2A22" stroke-width="2.5" stroke-linecap="round"/>`;
+
+  const cheeks = isHappy
+    ? `<ellipse cx="25" cy="38" rx="3.2" ry="1.8" fill="#E65C4B" opacity=".45"/>
+       <ellipse cx="55" cy="38" rx="3.2" ry="1.8" fill="#E65C4B" opacity=".45"/>`
+    : "";
+
+  const laurelCrown = animName.startsWith("victory_")
+    ? `<path d="M18 28 Q15 14 28 9 M62 28 Q65 14 52 9 M26 11 L40 6 L54 11" fill="none" stroke="#D4961D" stroke-width="3.2" stroke-linecap="round"/>`
+    : "";
+
+  /* 1. OLIVIUS: Aceituna mascota con piernas articuladas y sandalias romanas (caligae) */
+  if(id==="olivius"){
+    const monocle = isThink ? `<circle cx="49" cy="32" r="6.2" fill="none" stroke="#D4961D" stroke-width="1.8"/><path d="M55 32 Q60 40 57 48" fill="none" stroke="#D4961D" stroke-width="1.3"/>` : "";
+    return `<svg class="${cls}" width="${size}" height="${size}" viewBox="0 0 80 86">
+      <g class="leg-l">
+        <path d="M33 60 L31 74" stroke="#3B5719" stroke-width="3.4" stroke-linecap="round"/>
+        <ellipse cx="29" cy="76" rx="5.5" ry="2.8" fill="#8C5832" stroke="#2D4212" stroke-width="1.5"/>
+        <path d="M27 74 L33 74" stroke="#D4961D" stroke-width="1.4"/>
+      </g>
+      <g class="leg-r">
+        <path d="M47 60 L49 74" stroke="#3B5719" stroke-width="3.4" stroke-linecap="round"/>
+        <ellipse cx="51" cy="76" rx="5.5" ry="2.8" fill="#8C5832" stroke="#2D4212" stroke-width="1.5"/>
+        <path d="M47 74 L53 74" stroke="#D4961D" stroke-width="1.4"/>
+      </g>
+      <path d="M20 42 Q12 46 15 52" fill="none" stroke="#3B5719" stroke-width="3" stroke-linecap="round"/>
+      <path class="arm-r" d="M60 42 Q68 36 66 29" fill="none" stroke="#3B5719" stroke-width="3" stroke-linecap="round"/>
+      <path d="M40 13 C34 4, 22 5, 24 13 C31 14, 36 15, 40 13 Z" fill="#469E36"/>
+      <path d="M40 13 C46 4, 58 5, 56 13 C49 14, 44 15, 40 13 Z" fill="#67C256"/>
+      <ellipse cx="40" cy="40" rx="21" ry="24" fill="#557A27" stroke="#2D4212" stroke-width="2.6"/>
+      <ellipse cx="32" cy="31" rx="5.2" ry="9" fill="#78A938" opacity=".55"/>
+      <ellipse cx="40" cy="17" rx="7.2" ry="3.6" fill="#C93B2B" stroke="#7A1D12" stroke-width="1.2"/>
+      ${laurelCrown}${cheeks}${eyes}${monocle}${mouth}
+    </svg>`;
+  }
+
+  /* 2. LUPILLA: Lobita romana con túnica, cola y piernas articuladas con sandalias */
+  if(id==="lupilla"){
+    return `<svg class="${cls}" width="${size}" height="${size}" viewBox="0 0 80 86">
+      <g class="leg-l">
+        <path d="M33 59 L31 74" stroke="#6E7785" stroke-width="4" stroke-linecap="round"/>
+        <ellipse cx="29" cy="76" rx="5.5" ry="2.8" fill="#8C5832" stroke="#3E4652" stroke-width="1.5"/>
+      </g>
+      <g class="leg-r">
+        <path d="M47 59 L49 74" stroke="#6E7785" stroke-width="4" stroke-linecap="round"/>
+        <ellipse cx="51" cy="76" rx="5.5" ry="2.8" fill="#8C5832" stroke="#3E4652" stroke-width="1.5"/>
+      </g>
+      <path class="tail-wag" d="M55 52 Q71 45 68 60 Q61 65 53 58 Z" fill="#7D8794" stroke="#3E4652" stroke-width="2"/>
+      <path d="M27 52 L53 52 L56 63 L24 63 Z" fill="#FFFDF7" stroke="#3E4652" stroke-width="2"/>
+      <path d="M25 60 L55 60" stroke="#C93B2B" stroke-width="2"/>
+      <polygon points="21,26 26,9 35,21" fill="#7D8794" stroke="#3E4652" stroke-width="2.2" stroke-linejoin="round"/>
+      <polygon points="59,26 54,9 45,21" fill="#7D8794" stroke="#3E4652" stroke-width="2.2" stroke-linejoin="round"/>
+      <polygon points="24,23 27,13 32,21" fill="#E8A598"/>
+      <polygon points="56,23 53,13 48,21" fill="#E8A598"/>
+      <ellipse cx="40" cy="39" rx="21" ry="19" fill="#8C96A4" stroke="#3E4652" stroke-width="2.5"/>
+      <ellipse cx="40" cy="43" rx="13.5" ry="11" fill="#FFFDF7"/>
+      <ellipse cx="40" cy="38" rx="3.8" ry="2.6" fill="#1E2A22"/>
+      ${laurelCrown}${cheeks}${eyes}${mouth}
+    </svg>`;
+  }
+
+  /* 3. BUBO: Búho de Minerva con gafas de erudito, alas y patas/garras de ave */
+  if(id==="bubo"){
+    return `<svg class="${cls}" width="${size}" height="${size}" viewBox="0 0 80 86">
+      <g class="leg-l">
+        <path d="M33 61 L33 73 M28 76 L33 73 L33 77 M38 76 L33 73" fill="none" stroke="#D4961D" stroke-width="2.6" stroke-linecap="round"/>
+      </g>
+      <g class="leg-r">
+        <path d="M47 61 L47 73 M42 76 L47 73 L47 77 M52 76 L47 73" fill="none" stroke="#D4961D" stroke-width="2.6" stroke-linecap="round"/>
+      </g>
+      <ellipse class="wing-l" cx="19" cy="43" rx="6" ry="13" fill="#6D4C3D" stroke="#3E2723" stroke-width="2"/>
+      <ellipse class="wing-r" cx="61" cy="43" rx="6" ry="13" fill="#6D4C3D" stroke="#3E2723" stroke-width="2"/>
+      <path d="M23 20 L19 11 L30 17 M57 20 L61 11 L50 17" fill="#8D6E63" stroke="#3E2723" stroke-width="2.2" stroke-linejoin="round"/>
+      <ellipse cx="40" cy="42" rx="20" ry="22" fill="#8D6E63" stroke="#3E2723" stroke-width="2.5"/>
+      <circle cx="31" cy="32" r="8.5" fill="#FFFDF7" stroke="#D4961D" stroke-width="2.2"/>
+      <circle cx="49" cy="32" r="8.5" fill="#FFFDF7" stroke="#D4961D" stroke-width="2.2"/>
+      <line x1="39.5" y1="32" x2="40.5" y2="32" stroke="#D4961D" stroke-width="2.2"/>
+      <polygon points="37,37 43,37 40,43" fill="#D4961D" stroke="#3E2723" stroke-width="1.5"/>
+      ${laurelCrown}${cheeks}${eyes}${mouth}
+    </svg>`;
+  }
+
+  /* 4. AQUILA: Águila legionaria con penacho de centurión y patas con grebas doradas */
+  if(id==="aquila"){
+    return `<svg class="${cls}" width="${size}" height="${size}" viewBox="0 0 80 86">
+      <g class="leg-l">
+        <path d="M33 61 L33 73 M28 76 L33 73 L33 77 M38 76 L33 73" fill="none" stroke="#D4961D" stroke-width="2.8" stroke-linecap="round"/>
+        <rect x="30.5" y="63" width="5" height="6" rx="1.5" fill="#D4961D" stroke="#3B2110" stroke-width="1.2"/>
+      </g>
+      <g class="leg-r">
+        <path d="M47 61 L47 73 M42 76 L47 73 L47 77 M52 76 L47 73" fill="none" stroke="#D4961D" stroke-width="2.8" stroke-linecap="round"/>
+        <rect x="44.5" y="63" width="5" height="6" rx="1.5" fill="#D4961D" stroke="#3B2110" stroke-width="1.2"/>
+      </g>
+      <path d="M29 18 Q40 6 51 18 Z" fill="#C93B2B" stroke="#7A1D12" stroke-width="1.5"/>
+      <path class="wing-l" d="M20 40 Q8 32 12 50 Q18 54 23 48 Z" fill="#7B4B2A" stroke="#3B2110" stroke-width="2"/>
+      <path class="wing-r" d="M60 40 Q72 32 68 50 Q62 54 57 48 Z" fill="#7B4B2A" stroke="#3B2110" stroke-width="2"/>
+      <ellipse cx="40" cy="42" rx="20" ry="21" fill="#8C5832" stroke="#3B2110" stroke-width="2.5"/>
+      <path d="M21 35 Q40 26 59 35 Q57 19 40 19 Q23 19 21 35 Z" fill="#FFFDF7"/>
+      <path d="M36 37 Q40 35 44 37 L40 44 Z" fill="#F4B400" stroke="#3B2110" stroke-width="1.6"/>
+      ${laurelCrown}${cheeks}${eyes}${mouth}
+    </svg>`;
+  }
+
+  /* 5. THESPIS: Máscara teatral flotante con cintas (sin piernas, coherente con una máscara clásica) */
+  if(id==="thespis"){
+    return `<svg class="${cls}" width="${size}" height="${size}" viewBox="0 0 80 86">
+      <path d="M24 62 Q18 72 23 78 M56 62 Q62 72 57 78" fill="none" stroke="#C93B2B" stroke-width="3" stroke-linecap="round"/>
+      <path d="M20 22 Q40 14 60 22 L57 50 Q54 64 40 66 Q26 64 23 50 Z" fill="#FFF6DF" stroke="#7A5630" stroke-width="2.5"/>
+      <path d="M22 22 Q31 16 40 21 Q49 16 58 22" fill="none" stroke="#C93B2B" stroke-width="3"/>
+      ${laurelCrown}${cheeks}${eyes}${mouth}
+    </svg>`;
+  }
+
+  /* 6. SCRIBA: Rollo de papiro con cálamo animado y sello de lacre (sin piernas, objeto animado) */
+  return `<svg class="${cls}" width="${size}" height="${size}" viewBox="0 0 80 86">
+    <rect x="22" y="16" width="36" height="46" rx="8" fill="#FFF5DA" stroke="#7A5A32" stroke-width="2.5"/>
+    <ellipse cx="40" cy="16" rx="20" ry="5" fill="#E6D09E" stroke="#7A5A32" stroke-width="2"/>
+    <ellipse cx="40" cy="62" rx="20" ry="5" fill="#E6D09E" stroke="#7A5A32" stroke-width="2"/>
+    <circle cx="52" cy="54" r="5" fill="#C93B2B" stroke="#7A1D12" stroke-width="1.5"/>
+    <path class="quill-anim" d="M54 48 L69 24 Q63 23 58 31 Z" fill="#FFFDF7" stroke="#7A5A32" stroke-width="1.6"/>
+    ${laurelCrown}${cheeks}${eyes}${mouth}
+  </svg>`;
+}
+
+function triggerConfetti(){
+  const host=$("#confettiHost");
+  if(!host)return;
+  const icons=["🌿","✨","🏛️","🫒","⭐","🎉","🏆"];
+  host.innerHTML=`<div class="confetti-layer">${Array.from({length:14},(_,i)=>`<span class="confetti-piece" style="animation-delay:${(i%5)*0.07}s">${icons[i%icons.length]}</span>`).join("")}</div>`;
+  setTimeout(()=>{if(host)host.innerHTML="";},1550);
+}
+
+/* ==================== BANCO DE ORACIONES CON ENUNCIADO COMPLETO ==================== */
+const SENTENCES=[
+  {
+    c:"bas",
+    t:"La loba alimenta a los niños en la selva",
+    b:["La","loba","alimenta","a","los","niños","en","la","selva","del","rey"],
+    w:[
+      {l:"Lupa",m:"Sustantivo (lupa, -ae f.) · Nom. sg.",f:"Sujeto",o:["Sustantivo (lupa, -ae f.) · Nom. sg.","Sustantivo (lupa, -ae f.) · Abl. sg.","Adjetivo (lupus, -a, -um) · Nom. sg."],fo:["Sujeto","Complemento directo","CC de lugar"]},
+      {l:"pueros",m:"Sustantivo (puer, pueri m.) · Ac. pl.",f:"Complemento directo",o:["Sustantivo (puer, pueri m.) · Ac. pl.","Sustantivo (puer, pueri m.) · Dat. pl.","Sustantivo (puer, pueri m.) · Gen. sg."],fo:["Complemento directo","Sujeto","Complemento indirecto"]},
+      {l:"in",m:"Preposición de ablativo (in + abl.)",f:"Enlace de CC",o:["Preposición de ablativo (in + abl.)","Conjunción coordinante","Adverbio de modo"],fo:["Enlace de CC","Nexo subordinante","Núcleo del predicado"]},
+      {l:"silva",m:"Sustantivo (silva, -ae f.) · Abl. sg.",f:"CC de lugar (ubi)",o:["Sustantivo (silva, -ae f.) · Abl. sg.","Sustantivo (silva, -ae f.) · Nom. sg.","Verbo (silvo, -are) · Pres. ind."],fo:["CC de lugar (ubi)","Sujeto","Atributo"]},
+      {l:"nutrit.",m:"Verbo (nutrio, -ire, -ivi, -itum) · 3ª sg. pres. ind. act.",f:"Núcleo del predicado",o:["Verbo (nutrio, -ire, -ivi, -itum) · 3ª sg. pres. ind. act.","Verbo (nutrio, -ire) · 3ª sg. perf. ind. act.","Sustantivo (nutrix, -icis f.) · Nom. sg."],fo:["Núcleo del predicado","Complemento predicativo","Sujeto"]}
+    ]
+  },
+  {
+    c:"bas",
+    t:"El cónsul entrega las leyes a los ciudadanos romanos",
+    b:["El","cónsul","entrega","las","leyes","a","los","ciudadanos","romanos","en","Roma"],
+    w:[
+      {l:"Consul",m:"Sustantivo (consul, consulis m.) · Nom. sg.",f:"Sujeto",o:["Sustantivo (consul, consulis m.) · Nom. sg.","Sustantivo (consul, consulis m.) · Ac. sg.","Verbo (consulo, -ere) · Imp."],fo:["Sujeto","Complemento directo","Vocativo"]},
+      {l:"civibus",m:"Sustantivo (civis, civis m./f.) · Dat. pl.",f:"Complemento indirecto",o:["Sustantivo (civis, civis m./f.) · Dat. pl.","Sustantivo (civis, civis m./f.) · Gen. pl.","Sustantivo (civitas, -atis f.) · Abl. pl."],fo:["Complemento indirecto","Complemento del nombre","Sujeto"]},
+      {l:"Romanis",m:"Adjetivo (Romanus, -a, -um) · Dat. pl. m.",f:"Ady. / CN de civibus",o:["Adjetivo (Romanus, -a, -um) · Dat. pl. m.","Sustantivo (Roma, -ae f.) · Locativo","Adjetivo (Romanus, -a, -um) · Nom. sg."],fo:["Ady. / CN de civibus","Sujeto","Complemento directo"]},
+      {l:"leges",m:"Sustantivo (lex, legis f.) · Ac. pl.",f:"Complemento directo",o:["Sustantivo (lex, legis f.) · Ac. pl.","Verbo (lego, -ere) · 2ª sg. pres. subj.","Sustantivo (legio, -onis f.) · Nom. pl."],fo:["Complemento directo","Núcleo del predicado","CC de instrumento"]},
+      {l:"tradit.",m:"Verbo (trado, -ere, tradidi, traditum) · 3ª sg. pres. ind. act.",f:"Núcleo del predicado",o:["Verbo (trado, -ere, tradidi, traditum) · 3ª sg. pres. ind. act.","Verbo (trado, -ere) · 3ª sg. imperf. ind.","Adjetivo verbal"],fo:["Núcleo del predicado","Atributo","Complemento indirecto"]}
+    ]
+  },
+  {
+    c:"bas",
+    t:"Los soldados luchan con gran valor por la patria",
+    b:["Los","soldados","luchan","con","gran","valor","por","la","patria","libre"],
+    w:[
+      {l:"Milites",m:"Sustantivo (miles, militis m.) · Nom. pl.",f:"Sujeto",o:["Sustantivo (miles, militis m.) · Nom. pl.","Sustantivo (miles, militis m.) · Gen. sg.","Adjetivo (militaris, -e) · Nom. pl."],fo:["Sujeto","Complemento directo","Complemento indirecto"]},
+      {l:"magna",m:"Adjetivo (magnus, -a, -um) · Abl. sg. f.",f:"Ady. / CN de virtute",o:["Adjetivo (magnus, -a, -um) · Abl. sg. f.","Adjetivo (magnus, -a, -um) · Nom. pl. n.","Sustantivo (magna, -ae f.) · Nom. sg."],fo:["Ady. / CN de virtute","Sujeto","Complemento directo"]},
+      {l:"virtute",m:"Sustantivo (virtus, virtutis f.) · Abl. sg.",f:"CC de modo",o:["Sustantivo (virtus, virtutis f.) · Abl. sg.","Sustantivo (vir, viri m.) · Voc. sg.","Verbo (verto, -ere) · Imp. pl."],fo:["CC de modo","Sujeto","Complemento indirecto"]},
+      {l:"pro",m:"Preposición de ablativo (pro + abl.)",f:"Enlace de CC",o:["Preposición de ablativo (pro + abl.)","Conjunción causal","Pronombre relativo"],fo:["Enlace de CC","Nexo subordinante","Sujeto"]},
+      {l:"patria",m:"Sustantivo (patria, -ae f.) · Abl. sg.",f:"CC de favor / defensa",o:["Sustantivo (patria, -ae f.) · Abl. sg.","Sustantivo (pater, patris m.) · Nom. pl. n.","Adjetivo (patrius, -a, -um) · Nom. sg."],fo:["CC de favor / defensa","Complemento directo","Atributo"]},
+      {l:"pugnant.",m:"Verbo (pugno, -are, -avi, -atum) · 3ª pl. pres. ind. act.",f:"Núcleo del predicado",o:["Verbo (pugno, -are, -avi, -atum) · 3ª pl. pres. ind. act.","Verbo (pugno, -are) · Participio pres.","Sustantivo (pugna, -ae f.) · Ac. pl."],fo:["Núcleo del predicado","Sujeto","CC de tiempo"]}
+    ]
+  },
+  {
+    c:"sub",
+    t:"El maestro alaba a los alumnos que estudian con diligencia",
+    b:["El","maestro","alaba","a","los","alumnos","que","estudian","con","diligencia","siempre"],
+    w:[
+      {l:"Magister",m:"Sustantivo (magister, -tri m.) · Nom. sg.",f:"Sujeto",o:["Sustantivo (magister, -tri m.) · Nom. sg.","Adjetivo (magnus, -a, -um) · Comp.","Sustantivo (magistratus, -us m.) · Gen."],fo:["Sujeto","Complemento directo","Atributo"]},
+      {l:"discipulos",m:"Sustantivo (discipulus, -i m.) · Ac. pl.",f:"Complemento directo",o:["Sustantivo (discipulus, -i m.) · Ac. pl.","Sustantivo (discipulus, -i m.) · Nom. pl.","Sustantivo (disciplina, -ae f.) · Ac. pl."],fo:["Complemento directo","Sujeto","CC de lugar"]},
+      {l:"qui",m:"Pronombre relativo (qui, quae, quod) · Nom. pl. m.",f:"Nexo y Sujeto de sub. rel.",o:["Pronombre relativo (qui, quae, quod) · Nom. pl. m.","Conjunción causal (quia)","Adverbio interrogativo"],fo:["Nexo y Sujeto de sub. rel.","Complemento directo","CC de tiempo"]},
+      {l:"diligenter",m:"Adverbio de modo (diligenter)",f:"CC de modo",o:["Adverbio de modo (diligenter)","Adjetivo (diligens, -entis) · Nom. sg.","Verbo (diligo, -ere) · Inf. pas."],fo:["CC de modo","Sujeto","Complemento indirecto"]},
+      {l:"student",m:"Verbo (studeo, -ere, studui) · 3ª pl. pres. ind. act.",f:"Núcleo pred. sub. rel.",o:["Verbo (studeo, -ere, studui) · 3ª pl. pres. ind. act.","Verbo (studeo, -ere) · 3ª pl. pres. subj.","Sustantivo (studium, -ii n.) · Nom. pl."],fo:["Núcleo pred. sub. rel.","Sujeto","Complemento directo"]},
+      {l:"laudat.",m:"Verbo (laudo, -are, -avi, -atum) · 3ª sg. pres. ind. act.",f:"Núcleo pred. principal",o:["Verbo (laudo, -are, -avi, -atum) · 3ª sg. pres. ind. act.","Verbo (laudo, -are) · 3ª sg. imperf. subj.","Sustantivo (laus, laudis f.) · Abl. sg."],fo:["Núcleo pred. principal","Atributo","Complemento directo"]}
+    ]
+  },
+  {
+    c:"sub",
+    t:"César envió legados para que pidieran la paz",
+    b:["César","envió","legados","para","que","pidieran","la","paz","pronto","al","senado"],
+    w:[
+      {l:"Caesar",m:"Sustantivo propio (Caesar, -aris m.) · Nom. sg.",f:"Sujeto",o:["Sustantivo propio (Caesar, -aris m.) · Nom. sg.","Sustantivo propio (Caesar, -aris m.) · Ac. sg.","Verbo (caedo, -ere) · Pasiva"],fo:["Sujeto","Complemento directo","CC de agente"]},
+      {l:"legatos",m:"Sustantivo (legatus, -i m.) · Ac. pl.",f:"Complemento directo",o:["Sustantivo (legatus, -i m.) · Ac. pl.","Verbo (lego, -are) · Part. perf. ac. pl.","Sustantivo (lex, legis f.) · Gen. sg."],fo:["Complemento directo","Sujeto","Complemento indirecto"]},
+      {l:"misit",m:"Verbo (mitto, -ere, misi, missum) · 3ª sg. perf. ind. act.",f:"Núcleo pred. principal",o:["Verbo (mitto, -ere, misi, missum) · 3ª sg. perf. ind. act.","Verbo (mitto, -ere) · 3ª sg. pres. ind.","Adjetivo (mitis, -e) · Nom. sg."],fo:["Núcleo pred. principal","Núcleo pred. sub. final","Sujeto"]},
+      {l:"ut",m:"Conjunción subordinante final (ut + subj.)",f:"Nexo sub. adverbial final",o:["Conjunción subordinante final (ut + subj.)","Preposición de acusativo","Pronombre indefinido"],fo:["Nexo sub. adverbial final","Enlace de CC","Complemento directo"]},
+      {l:"pacem",m:"Sustantivo (pax, pacis f.) · Ac. sg.",f:"CD de sub. final",o:["Sustantivo (pax, pacis f.) · Ac. sg.","Sustantivo (pax, pacis f.) · Abl. sg.","Adverbio de cantidad"],fo:["CD de sub. final","Sujeto","Complemento indirecto"]},
+      {l:"peterent.",m:"Verbo (peto, -ere, petivi, petitum) · 3ª pl. imperf. subj. act.",f:"Núcleo pred. sub. final",o:["Verbo (peto, -ere, petivi, petitum) · 3ª pl. imperf. subj. act.","Verbo (peto, -ere) · 3ª pl. pres. ind.","Verbo (peto, -ere) · Infinitivo perf."],fo:["Núcleo pred. sub. final","Núcleo pred. principal","Atributo"]}
+    ]
+  },
+  {
+    c:"par",
+    t:"Tomada la ciudad, los enemigos huyeron hacia los montes",
+    b:["Tomada","la","ciudad,","los","enemigos","huyeron","hacia","los","montes","altos"],
+    w:[
+      {l:"Urbe",m:"Sustantivo (urbs, urbis f.) · Abl. sg.",f:"Sujeto del ablativo absoluto",o:["Sustantivo (urbs, urbis f.) · Abl. sg.","Sustantivo (urbs, urbis f.) · Nom. sg.","Sustantivo (orbis, orbis m.) · Abl. sg."],fo:["Sujeto del ablativo absoluto","Complemento directo","Complemento indirecto"]},
+      {l:"capta,",m:"Participio perf. pas. (capio, -ere, cepi, captum) · Abl. sg. f.",f:"Núcleo pred. del abl. abs.",o:["Participio perf. pas. (capio, -ere, cepi, captum) · Abl. sg. f.","Sustantivo (caput, capitis n.) · Nom. pl.","Verbo (capto, -are) · Imp."],fo:["Núcleo pred. del abl. abs.","Sujeto principal","Complemento directo"]},
+      {l:"hostes",m:"Sustantivo (hostis, hostis m./f.) · Nom. pl.",f:"Sujeto de la principal",o:["Sustantivo (hostis, hostis m./f.) · Nom. pl.","Sustantivo (hospes, hospitis m.) · Nom. pl.","Sustantivo (hostia, -ae f.) · Ac. pl."],fo:["Sujeto de la principal","Complemento directo","CC de compañía"]},
+      {l:"in",m:"Preposición de acusativo (in + ac.)",f:"Enlace de CC",o:["Preposición de acusativo (in + ac.)","Conjunción adversativa","Prefijo inseparable"],fo:["Enlace de CC","Nexo subordinante","Núcleo del predicado"]},
+      {l:"montes",m:"Sustantivo (mons, montis m.) · Ac. pl.",f:"CC de dirección (quo)",o:["Sustantivo (mons, montis m.) · Ac. pl.","Sustantivo (mens, mentis f.) · Ac. pl.","Verbo (moneo, -ere) · 2ª sg. pres. subj."],fo:["CC de dirección (quo)","Sujeto","Complemento del nombre"]},
+      {l:"fugerunt.",m:"Verbo (fugio, -ere, fugi, fugitum) · 3ª pl. perf. ind. act.",f:"Núcleo pred. principal",o:["Verbo (fugio, -ere, fugi, fugitum) · 3ª pl. perf. ind. act.","Verbo (fugo, -are) · 3ª pl. fut. perf.","Verbo (fugio, -ere) · Infinitivo perf."],fo:["Núcleo pred. principal","Atributo","CC de tiempo"]}
+    ]
+  },
+  {
+    c:"par",
+    t:"El general exhorta a los soldados a seguir la gloria",
+    b:["El","general","exhorta","a","los","soldados","a","seguir","la","gloria","eterna"],
+    w:[
+      {l:"Dux",m:"Sustantivo (dux, ducis m./f.) · Nom. sg.",f:"Sujeto",o:["Sustantivo (dux, ducis m./f.) · Nom. sg.","Verbo (duco, -ere) · Imp.","Numeral cardinal"],fo:["Sujeto","Complemento directo","Atributo"]},
+      {l:"milites",m:"Sustantivo (miles, militis m.) · Ac. pl.",f:"Complemento directo",o:["Sustantivo (miles, militis m.) · Ac. pl.","Sustantivo (miles, militis m.) · Voc. pl.","Adjetivo (militaris, -e) · Ac. pl."],fo:["Complemento directo","Sujeto","Complemento indirecto"]},
+      {l:"hortatur",m:"Verbo deponente (hortor, -ari, hortatus sum) · 3ª sg. pres. ind.",f:"Núcleo del predicado",o:["Verbo deponente (hortor, -ari, hortatus sum) · 3ª sg. pres. ind.","Verbo pasivo (horto, -are) · 3ª sg. pres.","Sustantivo (hortus, -i m.) · Nom. sg."],fo:["Núcleo del predicado","Sujeto","Complemento predicativo"]},
+      {l:"gloriam",m:"Sustantivo (gloria, -ae f.) · Ac. sg.",f:"CD del infinitivo sequi",o:["Sustantivo (gloria, -ae f.) · Ac. sg.","Sustantivo (gloria, -ae f.) · Gen. pl.","Adjetivo (gloriosus, -a, -um) · Ac. sg."],fo:["CD del infinitivo sequi","Sujeto","CC de causa"]},
+      {l:"sequi.",m:"Verbo deponente (sequor, sequi, secutus sum) · Infinitivo pres.",f:"Complemento verbal / final",o:["Verbo deponente (sequor, sequi, secutus sum) · Infinitivo pres.","Verbo (seco, -are) · 1ª sg. perf. ind.","Sustantivo (sequela, -ae f.) · Dat. sg."],fo:["Complemento verbal / final","Sujeto","Vocativo"]}
+    ]
+  }
+];
+
+/* ==================== FLASHCARDS 3D Y QUIZ DE LITERATURA LATINA ==================== */
+const FLASHCARDS=[
+  {tag:"Teatro arcaico",q:"Fescennini y Atellana",a:"Formas preliterarias itálicas: versos burlescos dialogados en fiestas agrarias (fescennini) y farsa popular osca con personajes tipo (fabula Atellana)."},
+  {tag:"Comedia romana",q:"Tito Maccio Plauto",a:"Máximo comediógrafo latino (fabula palliata). Humor popular, enredos, esclavo astuto (servus callidus), juegos de palabras y cantica musicales."},
+  {tag:"Comedia romana",q:"Publio Terencio Afro",a:"Comedia más refinada y psicológica, influida por el círculo de los Escipiones. Estilo puro (sermo purus) y prólogos de crítica literaria."},
+  {tag:"Épica arcaica",q:"Quinto Ennio · Annales",a:"Padre de la épica nacional romana. Introdujo el hexámetro dactílico en latín sustituyendo al antiguo verso saturnio."},
+  {tag:"Épica augústea",q:"Publio Virgilio Marón · Eneida",a:"Poema épico nacional en 12 libros sobre el viaje de Eneas desde Troya hasta el Lacio, fundando el linaje de Roma y Augusto."},
+  {tag:"Morfología clave",q:"Verbos deponentes",a:"Verbos con conjugación pasiva pero significado activo (ej. hortor, -ari; sequor, sequi; loquor, loqui). Conservan participio de presente activo."},
+  {tag:"Sintaxis clave",q:"Ablativo absoluto",a:"Construcción participial concertada en ablativo (sustantivo/pronombre + participio) sin nexo y sintácticamente independiente de la oración principal."},
+  {tag:"Subordinación",q:"Ut + Subjuntivo",a:"Introduce oraciones completivas volitivas o subordinadas adverbiales finales ('para que') y consecutivas ('de modo que')."}
+];
+
+const LIT_QUIZ=[
+  {q:"¿Qué metro poético introdujo Quinto Ennio en la épica latina con sus Annales?",o:["El hexámetro dactílico","El verso saturnio","El trímetro yámbico"],c:0},
+  {q:"¿Qué personaje arquetípico suele dirigir la intriga en las comedias de Plauto?",o:["El servus callidus (esclavo astuto)","El héroe troyano piadoso","El censor severo"],c:0},
+  {q:"¿De cuántos libros consta la Eneida de Virgilio?",o:["12 libros (6 de viajes y 6 de guerra)","24 cantos como la Ilíada","10 églogas pastoriles"],c:0},
+  {q:"¿Qué caracteriza a un verbo deponente en latín como 'hortor, -ari' o 'sequor, sequi'?",o:["Tiene forma pasiva y significado activo","Carece por completo de tiempos de infectum","Solo se usa en tercera persona impersonal"],c:0},
+  {q:"En el ablativo absoluto 'Urbe capta', ¿en qué caso concuerdan sustantivo y participio?",o:["En ablativo","En nominativo","En genitivo"],c:0}
+];
+
+/* ==================== CONTENIDO AMPLIADO (formato compacto) ==================== */
+const KL={S:"Sustantivo",A:"Adjetivo",P:"Pronombre",V:"Verbo",D:"Verbo deponente"};
+const CASES=["Nom.","Gen.","Dat.","Ac.","Abl.","Voc."];
+const FIN=["3ª sg. pres. ind. act.","3ª pl. pres. ind. act.","3ª sg. perf. ind. act.","3ª sg. imperf. ind. act.","3ª sg. fut. ind. act.","3ª sg. pres. subj. act.","1ª sg. pres. ind. act.","2ª sg. pres. ind. act.","1ª pl. pres. ind. act.","3ª pl. imperf. ind. act."];
+const INF=["Infinitivo pres. act.","Infinitivo perf. act.","Infinitivo pres. pas.","Infinitivo fut. act."];
+const XM=["Conjunción subordinante temporal (cum + ind.)","Conjunción subordinante causal (quia + ind.)","Conjunción subordinante final (ut + subj.)","Conjunción condicional (si + ind.)","Conjunción coordinante","Adverbio de modo","Preposición de ablativo (in + abl.)","Adverbio de negación (non)","Pronombre relativo"];
+const FN=["Sujeto","Complemento directo","Complemento indirecto","CC de lugar (ubi)","CC de instrumento","CC de causa","Atributo","Complemento del nombre","Vocativo","Aposición"];
+const FV=["Sujeto","Atributo","Complemento predicativo","Nexo subordinante","Complemento directo"];
+const FX=["Enlace de CC","Nexo subordinante","Modificador del verbo","Nexo coordinante"];
+const FILL=["también","muy","siempre","aquí","pronto","del","con","ayer"];
+const pick2=a=>sh(a).slice(0,2);
+function tailVars(t,k){
+  let m=t.match(/^(.* · )(Nom\.|Gen\.|Dat\.|Ac\.|Abl\.|Voc\.) (sg\.|pl\.)(.*)$/);
+  if(m){const r=[];CASES.forEach(c=>["sg.","pl."].forEach(n=>{const v=m[1]+c+" "+n+m[4];if(v!==t)r.push(v);}));return r;}
+  m=t.match(/^(Nom\.|Gen\.|Dat\.|Ac\.|Abl\.|Voc\.) (sg\.|pl\.)(.*)$/);
+  if(m){const r=[];CASES.forEach(c=>["sg.","pl."].forEach(n=>{const v=c+" "+n+m[3];if(v!==t)r.push(v);}));return r;}
+  if(/^Infinitivo/.test(t))return INF.filter(v=>v!==t);
+  return FIN.map(v=>k==="D"?v.replace(" act.",""):v).filter(v=>v!==t);
+}
+function mkW(s){
+  const [l,k,h,t,f]=s.split("|");
+  let m,vars;
+  if(k==="X"){m=h;vars=XM.filter(v=>v!==m);}
+  else{const hd=KL[k]+" ("+h+")";m=hd+" · "+t;vars=tailVars(t,k).map(v=>hd+" · "+v);}
+  const pool=(k==="V"||k==="D"?FV:k==="X"?FX:FN).filter(x=>!(f.startsWith(x)||x.startsWith(f)));
+  return{l,m,f,o:[m,...pick2(vars)],fo:[f,...pick2(pool)]};
+}
+function mkS(a){
+  const [c,t,...ws]=a,tw=t.split(" "),lo=tw.map(x=>x.toLowerCase());
+  return{c,t,b:[...tw,...pick2(FILL.filter(x=>!lo.includes(x)))],w:ws.map(mkW)};
+}
+const N3="Núcleo del predicado",V3="3ª sg. pres. ind. act.",VP="3ª pl. pres. ind. act.";
+[
+ ["bas","El lobo mira al niño","Lupus|S|lupus, -i m.|Nom. sg.|Sujeto","puerum|S|puer, pueri m.|Ac. sg.|Complemento directo","spectat|V|specto, -are, -avi, -atum|"+V3+"|"+N3],
+ ["bas","La madre llama a la hija","Mater|S|mater, matris f.|Nom. sg.|Sujeto","filiam|S|filia, -ae f.|Ac. sg.|Complemento directo","vocat|V|voco, -are, -avi, -atum|"+V3+"|"+N3],
+ ["bas","El agricultor ama la tierra","Agricola|S|agricola, -ae m.|Nom. sg.|Sujeto","terram|S|terra, -ae f.|Ac. sg.|Complemento directo","amat|V|amo, -are, -avi, -atum|"+V3+"|"+N3],
+ ["bas","La luna ilumina la noche","Luna|S|luna, -ae f.|Nom. sg.|Sujeto","noctem|S|nox, noctis f.|Ac. sg.|Complemento directo","illustrat|V|illustro, -are, -avi, -atum|"+V3+"|"+N3],
+ ["bas","Los soldados defienden la ciudad","Milites|S|miles, militis m.|Nom. pl.|Sujeto","urbem|S|urbs, urbis f.|Ac. sg.|Complemento directo","defendunt|V|defendo, -ere, -fendi, -fensum|"+VP+"|"+N3],
+ ["bas","La reina da un regalo a la hija","Regina|S|regina, -ae f.|Nom. sg.|Sujeto","filiae|S|filia, -ae f.|Dat. sg.|Complemento indirecto","donum|S|donum, -i n.|Ac. sg.|Complemento directo","dat|V|do, dare, dedi, datum|"+V3+"|"+N3],
+ ["bas","El esclavo trabaja en el campo","Servus|S|servus, -i m.|Nom. sg.|Sujeto","in|X|Preposición de ablativo (in + abl.)||Enlace de CC","agro|S|ager, agri m.|Abl. sg.|CC de lugar (ubi)","laborat|V|laboro, -are, -avi, -atum|"+V3+"|"+N3],
+ ["bas","El poeta escribe versos con la pluma","Poeta|S|poeta, -ae m.|Nom. sg.|Sujeto","versus|S|versus, -us m.|Ac. pl.|Complemento directo","calamo|S|calamus, -i m.|Abl. sg.|CC de instrumento","scribit|V|scribo, -ere, scripsi, scriptum|"+V3+"|"+N3],
+ ["bas","Los dioses escuchan las oraciones de los hombres","Di|S|deus, -i m.|Nom. pl.|Sujeto","hominum|S|homo, hominis m.|Gen. pl.|Complemento del nombre","preces|S|prex, precis f.|Ac. pl.|Complemento directo","audiunt|V|audio, -ire, -ivi, -itum|"+VP+"|"+N3],
+ ["bas","Los niños leen libros en la escuela","Pueri|S|puer, pueri m.|Nom. pl.|Sujeto","libros|S|liber, libri m.|Ac. pl.|Complemento directo","in|X|Preposición de ablativo (in + abl.)||Enlace de CC","schola|S|schola, -ae f.|Abl. sg.|CC de lugar (ubi)","legunt|V|lego, -ere, legi, lectum|"+VP+"|"+N3],
+ ["bas","El rey escucha al amigo sabio","Rex|S|rex, regis m.|Nom. sg.|Sujeto","amicum|S|amicus, -i m.|Ac. sg.|Complemento directo","sapientem|A|sapiens, -entis|Ac. sg. m.|Ady. / CN de amicum","audit|V|audio, -ire, -ivi, -itum|"+V3+"|"+N3],
+ ["bas","Los romanos construyen caminos largos","Romani|A|Romanus, -a, -um|Nom. pl. m.|Sujeto","vias|S|via, -ae f.|Ac. pl.|Complemento directo","longas|A|longus, -a, -um|Ac. pl. f.|Ady. / CN de vias","aedificant|V|aedifico, -are, -avi, -atum|"+VP+"|"+N3],
+ ["sub","Si estudias, aprendes","Si|X|Conjunción condicional (si + ind.)||Nexo subordinante","studes|V|studeo, -ere, -ui|2ª sg. pres. ind. act.|Núcleo de la prótasis","discis|V|disco, -ere, didici|2ª sg. pres. ind. act.|Núcleo de la apódosis"],
+ ["sub","Estudiamos para que aprendamos","Studemus|V|studeo, -ere, -ui|1ª pl. pres. ind. act.|Núcleo de la principal","ut|X|Conjunción subordinante final (ut + subj.)||Nexo subordinante","discamus|V|disco, -ere, didici|1ª pl. pres. subj. act.|Núcleo de la final"],
+ ["sub","Los soldados luchan porque aman la patria","Milites|S|miles, militis m.|Nom. pl.|Sujeto de la principal","pugnant|V|pugno, -are, -avi, -atum|"+VP+"|Núcleo de la principal","quia|X|Conjunción subordinante causal (quia + ind.)||Nexo subordinante","patriam|S|patria, -ae f.|Ac. sg.|CD de la causal","amant|V|amo, -are, -avi, -atum|"+VP+"|Núcleo de la causal"],
+ ["sub","Los niños ríen porque el perro corre","Pueri|S|puer, pueri m.|Nom. pl.|Sujeto de la principal","rident|V|rideo, -ere, risi, risum|"+VP+"|Núcleo de la principal","quia|X|Conjunción subordinante causal (quia + ind.)||Nexo subordinante","canis|S|canis, canis m./f.|Nom. sg.|Sujeto de la causal","currit|V|curro, -ere, cucurri, cursum|"+V3+"|Núcleo de la causal"],
+ ["sub","Cuando el sol sale, los pájaros cantan","Cum|X|Conjunción subordinante temporal (cum + ind.)||Nexo subordinante","sol|S|sol, solis m.|Nom. sg.|Sujeto de la temporal","oritur|D|orior, oriri, ortus sum|3ª sg. pres. ind.|Núcleo de la temporal","aves|S|avis, avis f.|Nom. pl.|Sujeto de la principal","cantant|V|canto, -are, -avi, -atum|"+VP+"|Núcleo de la principal"],
+ ["sub","Cuando César llega, los ciudadanos se alegran","Cum|X|Conjunción subordinante temporal (cum + ind.)||Nexo subordinante","Caesar|S|Caesar, -aris m.|Nom. sg.|Sujeto de la temporal","venit|V|venio, -ire, veni, ventum|"+V3+"|Núcleo de la temporal","cives|S|civis, civis m./f.|Nom. pl.|Sujeto de la principal","gaudent|V|gaudeo, -ere, gavisus sum|"+VP+"|Núcleo de la principal"],
+ ["sub","Mientras los romanos duermen, los enemigos atacan","Dum|X|Conjunción subordinante temporal (cum + ind.)||Nexo subordinante","Romani|A|Romanus, -a, -um|Nom. pl. m.|Sujeto de la temporal","dormiunt|V|dormio, -ire, -ivi, -itum|"+VP+"|Núcleo de la temporal","hostes|S|hostis, hostis m.|Nom. pl.|Sujeto de la principal","oppugnant|V|oppugno, -are, -avi, -atum|"+VP+"|Núcleo de la principal"],
+ ["sub","El esclavo trabaja para que el señor sea feliz","Servus|S|servus, -i m.|Nom. sg.|Sujeto de la principal","laborat|V|laboro, -are, -avi, -atum|"+V3+"|Núcleo de la principal","ut|X|Conjunción subordinante final (ut + subj.)||Nexo subordinante","dominus|S|dominus, -i m.|Nom. sg.|Sujeto de la final","felix|A|felix, -icis|Nom. sg. m.|Atributo de la final","sit|V|sum, esse, fui|3ª sg. pres. subj.|Núcleo de la final"],
+ ["sub","El hombre que ve el peligro huye","Vir|S|vir, viri m.|Nom. sg.|Sujeto de la principal","qui|P|qui, quae, quod|Nom. sg. m.|Nexo relativo y sujeto","periculum|S|periculum, -i n.|Ac. sg.|CD de la subordinada","videt|V|video, -ere, vidi, visum|"+V3+"|Núcleo de la subordinada de relativo","fugit|V|fugio, -ere, fugi|"+V3+"|Núcleo de la principal"],
+ ["par","El niño admira al héroe","Puer|S|puer, pueri m.|Nom. sg.|Sujeto","heroem|S|heros, -ois m.|Ac. sg.|Complemento directo","miratur|D|miror, -ari, miratus sum|3ª sg. pres. ind.|"+N3],
+ ["par","Los soldados seguían al general","Milites|S|miles, militis m.|Nom. pl.|Sujeto","ducem|S|dux, ducis m./f.|Ac. sg.|Complemento directo","sequebantur|D|sequor, sequi, secutus sum|3ª pl. imperf. ind.|"+N3],
+ ["par","Veo al niño corriendo","Puerum|S|puer, pueri m.|Ac. sg.|Complemento directo","currentem|V|curro, -ere, cucurri, cursum|Part. pres. act. · Ac. sg. m.|Complemento predicativo","video|V|video, -ere, vidi, visum|1ª sg. pres. ind. act.|"+N3],
+ ["par","Los poetas desean cantar la gloria","Poetae|S|poeta, -ae m.|Nom. pl.|Sujeto","gloriam|S|gloria, -ae f.|Ac. sg.|CD del infinitivo","cantare|V|canto, -are, -avi, -atum|Infinitivo pres. act.|Complemento verbal","cupiunt|V|cupio, -ere, -ivi, -itum|"+VP+"|"+N3],
+ ["par","Los soldados no temen morir","Milites|S|miles, militis m.|Nom. pl.|Sujeto","mori|D|morior, mori, mortuus sum|Infinitivo pres.|Complemento verbal","non|X|Adverbio de negación (non)||Modificador del verbo","timent|V|timeo, -ere, -ui|"+VP+"|"+N3],
+ ["par","El cónsul intenta hablar al pueblo","Consul|S|consul, consulis m.|Nom. sg.|Sujeto","populo|S|populus, -i m.|Dat. sg.|Complemento indirecto","loqui|D|loquor, loqui, locutus sum|Infinitivo pres.|Complemento verbal","conatur|D|conor, -ari, conatus sum|3ª sg. pres. ind.|"+N3],
+ ["par","Tomada la ciudad, los soldados descansan","Urbe|S|urbs, urbis f.|Abl. sg.|Sujeto del abl. absoluto","capta|V|capio, -ere, cepi, captum|Part. perf. pas. · Abl. sg. f.|Predicado del abl. absoluto","milites|S|miles, militis m.|Nom. pl.|Sujeto","quiescunt|V|quiesco, -ere, quievi, quietum|"+VP+"|"+N3],
+ ["par","Vencido el enemigo, el cónsul vuelve a Roma","Hoste|S|hostis, hostis m.|Abl. sg.|Sujeto del abl. absoluto","victo|V|vinco, -ere, vici, victum|Part. perf. pas. · Abl. sg. m.|Predicado del abl. absoluto","consul|S|consul, consulis m.|Nom. sg.|Sujeto","Romam|S|Roma, -ae f.|Ac. sg.|CC de lugar (quo)","redit|V|redeo, -ire, -ii, -itum|"+V3+"|"+N3],
+ ["par","Habiendo hablado el orador, el pueblo aplaude","Oratore|S|orator, -oris m.|Abl. sg.|Sujeto del abl. absoluto","locuto|D|loquor, loqui, locutus sum|Part. perf. · Abl. sg. m.|Predicado del abl. absoluto","populus|S|populus, -i m.|Nom. sg.|Sujeto","plaudit|V|plaudo, -ere, plausi, plausum|"+V3+"|"+N3],
+ ["par","Los niños saben que el maestro es sabio","Pueri|S|puer, pueri m.|Nom. pl.|Sujeto","magistrum|S|magister, -tri m.|Ac. sg.|Sujeto del infinitivo","sapientem|A|sapiens, -entis|Ac. sg. m.|Atributo del infinitivo","esse|V|sum, esse, fui|Infinitivo pres. act.|Núcleo de la completiva","sciunt|V|scio, -ire, scivi, scitum|"+VP+"|"+N3],
+ ["par","Los romanos dicen que Roma es eterna","Romani|A|Romanus, -a, -um|Nom. pl. m.|Sujeto","Romam|S|Roma, -ae f.|Ac. sg.|Sujeto del infinitivo","aeternam|A|aeternus, -a, -um|Ac. sg. f.|Atributo del infinitivo","esse|V|sum, esse, fui|Infinitivo pres. act.|Núcleo de la completiva","dicunt|V|dico, -ere, dixi, dictum|"+VP+"|"+N3]
+].forEach(a=>SENTENCES.push(mkS(a)));
+
+[
+ {tag:"Épica arcaica",q:"Livio Andronico",a:"Primer autor conocido de la literatura latina (s. III a. C.). Tradujo la Odisea al verso saturnio y adaptó obras griegas al teatro."},
+ {tag:"Épica arcaica",q:"Gneo Nevio · Bellum Poenicum",a:"Épica histórica sobre la primera guerra púnica, en versos saturnios. Cultivó también la fabula praetexta, de tema romano."},
+ {tag:"Prosa arcaica",q:"Catón el Viejo",a:"Autor de Origines (primera historia de Roma en latín) y De agri cultura. Se le considera el iniciador de la prosa literaria latina."},
+ {tag:"Poesía didáctica",q:"Lucrecio · De rerum natura",a:"Poema didáctico en hexámetros que expone la filosofía epicúrea y la física atomista, en seis libros."},
+ {tag:"Lírica",q:"Catulo y los poetae novi",a:"Poeta neotérico de refinada brevedad (carmina). Destacan sus poemas a Lesbia, de amor y desengaño, y sus invectivas."},
+ {tag:"Oratoria",q:"Marco Tulio Cicerón",a:"Orador, político y filósofo. Catilinarias, Verrinas, De officiis, De re publica. Su periodo amplio y equilibrado es modelo de prosa latina."},
+ {tag:"Historiografía",q:"Julio César · Commentarii",a:"De bello Gallico y De bello civili. Estilo sobrio, claro y de apariencia objetiva, narrado en tercera persona."},
+ {tag:"Historiografía",q:"Salustio",a:"Autor de La conjuración de Catilina y La guerra de Yugurta. Estilo arcaizante, conciso y de fuerte carga moral."},
+ {tag:"Lírica augústea",q:"Horacio",a:"Odas, Epodos, Sátiras, Epístolas y Ars poetica. Temas: carpe diem, aurea mediocritas y la vida sencilla."},
+ {tag:"Elegía",q:"Ovidio",a:"Metamorfosis, Ars amatoria, Fasti y Tristia. Fue desterrado a Tomis por Augusto."},
+ {tag:"Historiografía",q:"Tito Livio · Ab urbe condita",a:"Historia de Roma desde su fundación, en 142 libros, de los que se conservan 35. Tono épico y moralizante."},
+ {tag:"Historiografía imperial",q:"Tácito",a:"Anales, Historias, Germania y Agrícola. Estilo conciso y sombrío, crítico con el poder imperial."},
+ {tag:"Filosofía",q:"Séneca",a:"Filósofo estoico: Epistulae morales ad Lucilium, Diálogos. Autor también de tragedias, como Medea y Fedra."},
+ {tag:"Novela",q:"Petronio · Satyricon",a:"Novela satírica fragmentaria en prosa y verso. Su episodio más célebre es la Cena Trimalchionis."},
+ {tag:"Epigrama y sátira",q:"Marcial y Juvenal",a:"Marcial perfeccionó el epigrama breve y mordaz. Juvenal escribió sátiras de crítica moral y social."},
+ {tag:"Sintaxis clave",q:"Acusativo con infinitivo",a:"Tras verbos de entendimiento y de lengua, el sujeto va en acusativo y el verbo en infinitivo (Dicunt Romam aeternam esse)."},
+ {tag:"Sintaxis clave",q:"Oración de relativo",a:"Introducida por qui, quae, quod, que concuerda con su antecedente en género y número. El caso depende de su función dentro de la subordinada."},
+ {tag:"Morfología clave",q:"Declinaciones latinas",a:"Cinco declinaciones, que se reconocen por el genitivo singular: -ae (1ª), -i (2ª), -is (3ª), -us (4ª) y -ei (5ª)."},
+ {tag:"Morfología clave",q:"Enunciado de un verbo",a:"Cuatro formas: 1ª sg. pres., infinitivo, 1ª sg. perfecto y supino (amo, amare, amavi, amatum). Dan acceso a todos los temas."},
+ {tag:"Subordinación",q:"Cum + indicativo / subjuntivo",a:"Cum temporal usa indicativo (cuando). Con subjuntivo puede ser circunstancial: causal, concesivo o temporal-histórico."}
+].forEach(x=>FLASHCARDS.push(x));
+
+[
+ {q:"¿Qué obra de Lucrecio expone la filosofía epicúrea?",o:["De rerum natura","Metamorfosis","Eneida"],c:0},
+ {q:"¿Quién escribió los Commentarii de bello Gallico?",o:["Julio César","Salustio","Tito Livio"],c:0},
+ {q:"¿A quién dedica Catulo buena parte de sus poemas de amor?",o:["A Lesbia","A Delia","A Cintia"],c:0},
+ {q:"¿En qué obra de Horacio aparece el famoso carpe diem?",o:["En las Odas","En el Satyricon","En las Catilinarias"],c:0},
+ {q:"¿Qué obra de Ovidio recoge mitos de transformaciones?",o:["Las Metamorfosis","Las Geórgicas","Las Bucólicas"],c:0},
+ {q:"¿Qué historiador escribió Ab urbe condita?",o:["Tito Livio","Tácito","Suetonio"],c:0},
+ {q:"¿A qué autor se atribuye el Satyricon, con la Cena de Trimalción?",o:["Petronio","Apuleyo","Juvenal"],c:0},
+ {q:"¿Qué obra de Catón el Viejo es la primera historia de Roma en latín?",o:["Origines","Annales","Historiae"],c:0},
+ {q:"¿Qué obra griega tradujo al latín Livio Andronico?",o:["La Odisea","La Ilíada","Las Argonáuticas"],c:0},
+ {q:"En 'Dicunt Romam aeternam esse', ¿en qué caso va el sujeto del infinitivo?",o:["Acusativo","Nominativo","Ablativo"],c:0},
+ {q:"¿Qué corriente filosófica defiende Séneca?",o:["El estoicismo","El epicureísmo","El escepticismo"],c:0},
+ {q:"¿Cuál de estas comedias es de Plauto?",o:["Aulularia","Adelphoe","Hecyra"],c:0},
+ {q:"¿Cuál de estas comedias es de Terencio?",o:["Adelphoe","Miles gloriosus","Aulularia"],c:0},
+ {q:"¿Cómo se reconoce la declinación de un sustantivo?",o:["Por el genitivo singular","Por el nominativo plural","Por el género"],c:0},
+ {q:"¿Qué modo exige normalmente 'ut' en una oración final?",o:["Subjuntivo","Indicativo","Imperativo"],c:0}
+].forEach(x=>LIT_QUIZ.push(x));
+LIT_QUIZ.forEach(q=>{const a=q.o[q.c];q.o=sh(q.o);q.c=q.o.indexOf(a);});
+
+/* ==================== NIVEL, ÁRBOL DE FRUTOS Y PROGRESO ==================== */
+const LV_NAMES=["Tiro","Discipulus","Lector","Grammaticus","Scriba","Interpres","Rhetor","Magister","Doctus","Imperator"];
+const xpAt=l=>300*(l-1)*l/2;
+function level(){let l=1;while(xpAt(l+1)<=stats.xp)l++;return l;}
+const lvName=l=>LV_NAMES[Math.min(l-1,LV_NAMES.length-1)];
+const nEx=()=>Math.min(10,4+level());
+const FRUITS=[
+ {e:"🍎",n:"Primeros pasos",cats:["bas"],d:"Sujeto, objeto y verbo en oraciones simples.",x:30,y:64},
+ {e:"🍊",n:"Casos en acción",cats:["bas"],d:"Nominativo, acusativo, dativo y ablativo.",x:52,y:68},
+ {e:"🍋",n:"Lugares y útiles",cats:["bas"],d:"Preposiciones, instrumento y lugar.",x:72,y:63},
+ {e:"🍐",n:"Concordancia",cats:["bas"],d:"Adjetivos, genitivos y oraciones más largas.",x:76,y:48},
+ {e:"🍑",n:"Primeras subordinadas",cats:["bas","sub"],d:"Mezcla de oraciones simples y subordinadas.",x:55,y:52},
+ {e:"🍒",n:"Nexos y causas",cats:["sub"],d:"Cum, dum, quia, relativos.",x:34,y:50},
+ {e:"🍇",n:"Finales y condiciones",cats:["sub"],d:"Ut + subjuntivo, si + indicativo.",x:22,y:37},
+ {e:"🥝",n:"Participios",cats:["par"],d:"Participios, deponentes e infinitivos.",x:42,y:36},
+ {e:"🍉",n:"Ablativo absoluto",cats:["par"],d:"Participios concertados e infinitivos.",x:64,y:35},
+ {e:"🍍",n:"Gran mezcla",cats:["bas","sub","par"],d:"Todo el temario revuelto.",x:72,y:21},
+ {e:"🥭",n:"Maestría",cats:["sub","par"],d:"Subordinadas y construcciones de participio.",x:32,y:22},
+ {e:"🍏",n:"Manzana de oro",cats:["bas","sub","par"],d:"El fruto final: todo el árbol.",x:50,y:9}
+];
+const frOpen=i=>i===0||(stats.tree[i-1]||0)>0;
+const nextFruit=()=>{const i=FRUITS.findIndex((_,k)=>!(stats.tree[k]>0));return i<0?FRUITS.length-1:i;};
+const harvested=()=>FRUITS.filter((_,k)=>stats.tree[k]>0).length;
+const starsTotal=()=>FRUITS.reduce((a,_,k)=>a+(stats.tree[k]||0),0);
+const starStr=n=>"★".repeat(n)+"☆".repeat(3-n);
+let selFruit=null,spinFruit=null,petSpin=false,fcDir=null;
+const dayKey=d=>d.getFullYear()+"-"+(d.getMonth()+1)+"-"+d.getDate();
+function touchStreak(){
+  const now=new Date(),t=dayKey(now);
+  if(stats.last===t)return;
+  const y=dayKey(new Date(now.getTime()-864e5));
+  stats.streak=stats.last===y?(stats.streak||0)+1:1;
+  stats.last=t;
+}
+function freeQ(){
+  const g=c=>sh(SENTENCES.filter(s=>s.c===c));
+  return sh([...g("bas").slice(0,2),...g("sub").slice(0,2),...g("par").slice(0,1)]);
+}
+function startFruit(i){
+  const fr=FRUITS[i],n=nEx();
+  const pool=sh(SENTENCES.filter(s=>fr.cats.includes(s.c)))
+    .sort((a,b)=>((stats.done[a.t]||0)-(stats.done[b.t]||0))||(i<4?a.w.length-b.w.length:0));
+  startL(sh(pool.slice(0,n)),i);
+}
+function renderTree(){
+  const lv=level(),lo=xpAt(lv),hi=xpAt(lv+1),pct=Math.round((stats.xp-lo)/(hi-lo)*100);
+  const cur=selFruit===null?nextFruit():selFruit,fr=FRUITS[cur],open=frOpen(cur),st=stats.tree[cur]||0;
+  const links=FRUITS.map(f=>f.x+","+f.y).join(" ");
+  const sp=spinFruit;spinFruit=null;
+  return `<div class="card anim-view" style="padding:12px 14px">
+    <div style="display:flex;justify-content:space-between;align-items:center;gap:8px;flex-wrap:wrap">
+      <b>Nivel ${lv} · ${lvName(lv)}</b><span style="font-size:12.5px;color:var(--mut);font-weight:800">${stats.xp-lo} / ${hi-lo} XP</span>
+    </div>
+    <div class="bar" style="margin:8px 0 4px"><i style="width:${pct}%"></i></div>
+    <div style="font-size:12.5px;color:var(--mut);font-weight:700">Cada fruto tiene <b>${nEx()}</b> ejercicios a tu nivel (sube hasta 10) · 🍎 ${harvested()}/${FRUITS.length} · ★ ${starsTotal()}/${FRUITS.length*3}</div>
+  </div>
+  <div class="tree-wrap tilt anim-view" data-tilt="9">
+    ${oliveSVG()}
+    <svg class="bg" viewBox="0 0 100 100" preserveAspectRatio="none" aria-hidden="true"><polyline points="${links}" class="tb-path"/></svg>
+    ${FRUITS.map((f,i)=>{
+      const o=frOpen(i),s=stats.tree[i]||0;
+      const cls=(!o?"lock":s?"done":"open")+(sp===i?" spin3d":"");
+      return `<button class="fruit ${cls} ${cur===i?"sel":""}" style="left:${f.x}%;top:${f.y}%" data-a="pickFruit" data-v="${i}" aria-label="Fruto ${i+1}: ${f.n}"><span class="em" style="animation-delay:-${(i*0.43).toFixed(2)}s">${o?f.e:"🔒"}</span><span class="st">${o?(s?starStr(s):i+1):i+1}</span></button>`;
+    }).join("")}
+  </div>
+  <div class="card anim-view" style="margin-top:12px">
+    <div style="font-size:15px;font-weight:900">${open?fr.e:"🔒"} Fruto ${cur+1} · ${fr.n}</div>
+    <div style="color:var(--mut);font-size:13.5px;margin:4px 0 8px">${fr.d}</div>
+    <div style="display:flex;gap:6px;flex-wrap:wrap;margin-bottom:10px">
+      <span class="tag-btn on">${nEx()} ejercicios</span>
+      <span class="tag-btn">${st?starStr(st)+" mejor resultado":"Sin cosechar"}</span>
+    </div>
+    ${open?`<button class="btn" style="width:100%" data-a="startFruit" data-v="${cur}">${st?"🔄 Cosechar de nuevo":"🍎 Cosechar este fruto"}</button>`
+      :`<div style="font-weight:800;color:var(--mut)">🔒 Cosecha el fruto ${cur} para desbloquearlo.</div>`}
+    <button class="btn g" style="width:100%;margin-top:8px" data-a="start">🎲 Práctica libre (5 ejercicios, sin desbloqueos)</button>
+  </div>`;
+}
+function renderProgress(){
+  const lv=level(),lo=xpAt(lv),hi=xpAt(lv+1),pct=Math.round((stats.xp-lo)/(hi-lo)*100);
+  const acc=stats.tot?Math.round(100*stats.hit/stats.tot):0,tr=Object.keys(stats.done).length;
+  const cats=[["bas","Casos y declinaciones"],["sub","Subordinadas"],["par","Participios y deponentes"]];
+  const BD={"Primer fruto":"Cosecha tu primer fruto","Medio árbol":"Cosecha 6 frutos","Árbol completo":"Cosecha los 12 frutos","3 estrellas en un fruto":"Termina un fruto con 8+ vidas","Racha de 3 días":"Estudia 3 días seguidos","20 oraciones traducidas":"Traduce bien 20 oraciones distintas","90 % de precisión (30+)":"Acierta el 90 % con 30+ respuestas","Nivel 5":"Alcanza el nivel 5","Todas las flashcards":"Marca todas como aprendidas"};
+  const B=[
+   ["🌱","Primer fruto",harvested()>=1],["🍎","Medio árbol",harvested()>=6],["🌳","Árbol completo",harvested()>=FRUITS.length],
+   ["⭐","3 estrellas en un fruto",FRUITS.some((_,k)=>stats.tree[k]===3)],["🔥","Racha de 3 días",(stats.streak||0)>=3],
+   ["📚","20 oraciones traducidas",tr>=20],["🎯","90 % de precisión (30+)",stats.tot>=30&&acc>=90],["🏛️","Nivel 5",lv>=5],
+   ["🎭","Todas las flashcards",stats.fcDone.length>=FLASHCARDS.length]
+  ];
+  return `<div class="card anim-view">
+    <div class="badge-phase">🏆 Tu progreso</div>
+    <h2 style="margin:6px 0 2px">Nivel ${lv} · ${lvName(lv)}</h2>
+    <div class="bar" style="margin:8px 0 4px"><i style="width:${pct}%"></i></div>
+    <div style="font-size:12.5px;color:var(--mut);font-weight:700">${hi-stats.xp} XP para el nivel ${lv+1}</div>
+    <div class="stats-grid" style="margin-bottom:8px">
+      <div class="stat-box tilt" data-tilt="16"><b>${harvested()}/${FRUITS.length}</b><span>Frutos</span></div>
+      <div class="stat-box tilt" data-tilt="16"><b>${starsTotal()}</b><span>Estrellas</span></div>
+      <div class="stat-box tilt" data-tilt="16"><b>${acc}%</b><span>Precisión</span></div>
+      <div class="stat-box tilt" data-tilt="16"><b>🔥 ${stats.streak||0}</b><span>Racha (días)</span></div>
+    </div>
+    <div class="lab">Dominio por tipo de oración</div>
+    ${cats.map(([c,n])=>{const all=SENTENCES.filter(s=>s.c===c),ok=all.filter(s=>stats.done[s.t]>0).length;
+      return `<div style="margin:6px 0"><div style="display:flex;justify-content:space-between;font-size:13px;font-weight:800"><span>${n}</span><span>${ok}/${all.length}</span></div><div class="bar"><i style="width:${all.length?ok/all.length*100:0}%"></i></div></div>`;}).join("")}
+    <div class="lab" style="margin-top:12px">Logros (toca para dar la vuelta)</div>
+    <div class="badges">${B.map(([e,n,on])=>`<div class="bdg3d" data-a="flipBadge"><div class="bdg-in"><div class="bdg-f bdg ${on?"on":""}"><span>${on?e:"🔒"}</span>${n}</div><div class="bdg-f bdg-b bdg ${on?"on":""}">${BD[n]||""}<br><b>${on?"✅ Conseguido":"Pendiente"}</b></div></div></div>`).join("")}</div>
+  </div>`;
+}
+
+/* ==================== LÓGICA DE SESIÓN (10 VIDAS, CORREGIR O SEGUIR DIRECTAMENTE, ATRÁS) ==================== */
+let L=null; // Estado de la sesión activa
+let fcIdx=0, fcFlipped=false;
+let qzState=null;
+let myInput="", myWords=[], mySelected=0;
+
+function startL(q0,fi=-1){
+  SFX.tap();
+  const q=q0||freeQ();
+  const tot=q.reduce((acc,s)=>acc+s.w.length+1,0);
+  L={
+    fruit:fi,lv0:level(),stars:0,
+    phase:"main", // "main" | "review"
+    q,
+    i:0,
+    j:0,
+    h:10, // ¡10 vidas!
+    xp:0,
+    dn:0,
+    tot,
+    ck:false,
+    ok:false,
+    m:-1,
+    f:-1,
+    mo:[],
+    fo:[],
+    tr:[],
+    b:[],
+    wordStatus:{}, // "i-j": "ok" | "skip"
+    missedPool:[], // {sentIdx, wordIdx}
+    revQueue:[],
+    revPos:0,
+    fin:0
+  };
+  iface="work";
+  tab="p";
+  selectedMascotOverride=null;
+  setup();
+  triggerAnim("happy_nod");
+  show();
+}
+
+function setup(){
+  if(!L)return;
+  L.ck=false;L.ok=false;L.m=-1;L.f=-1;L.tr=[];
+  if(L.phase==="main"){
+    const s=L.q[L.i];
+    if(L.j<s.w.length){
+      const x=s.w[L.j];
+      L.mo=sh(x.o);
+      L.fo=sh(x.fo);
+    }else{
+      L.b=sh(s.b);
+    }
+  }else if(L.phase==="review"){
+    const item=L.revQueue[L.revPos];
+    if(!item)return;
+    const s=L.q[item.sentIdx];
+    const x=s.w[item.wordIdx];
+    L.mo=sh(x.o);
+    L.fo=sh(x.fo);
+  }
+}
+
+function checkAnswer(){
+  if(!L || L.ck)return;
+  if(L.phase==="main"){
+    const s=L.q[L.i];
+    if(L.j<s.w.length){
+      if(L.m<0 || L.f<0)return;
+      const x=s.w[L.j];
+      L.ck=true;
+      L.ok=(L.mo[L.m]===x.m && L.fo[L.f]===x.f);
+      if(L.ok){
+        L.xp+=10;stats.xp+=10;saveStats();
+        L.wordStatus[`${L.i}-${L.j}`]="ok";
+        SFX.okWord();
+        triggerAnim(sh(["happy_word","happy_hop","happy_nod","happy_sparkle"])[0]);
+      }else{
+        L.h=Math.max(0,L.h-1);
+        L.wordStatus[`${L.i}-${L.j}`]="skip";
+        if(!L.missedPool.some(p=>p.sentIdx===L.i && p.wordIdx===L.j)){
+          L.missedPool.push({sentIdx:L.i,wordIdx:L.j});
+        }
+        SFX.bad();
+        triggerAnim(L.h<=2 ? "nervous_sweat" : sh(["sad_miss","sad_droop","sad_teardrop"])[0]);
+      }
+    }else{
+      if(!L.tr.length)return;
+      L.ck=true;
+      const built=L.tr.map(idx=>L.b[idx]).join(" ").replace(/\s+,/g,",").toLowerCase();
+      L.ok=(built===s.t.toLowerCase());
+      if(L.ok){
+        L.xp+=20;stats.xp+=20;saveStats();
+        SFX.okSent();
+        triggerConfetti();
+        triggerAnim(sh(["ecstatic_sentence","ecstatic_dance","ecstatic_spin","ecstatic_cheer"])[0]);
+      }else{
+        L.h=Math.max(0,L.h-1);
+        SFX.bad();
+        triggerAnim(L.h<=2 ? "nervous_shake" : "sad_sigh");
+      }
+    }
+  }else if(L.phase==="review"){
+    if(L.m<0 || L.f<0)return;
+    const item=L.revQueue[L.revPos];
+    const x=L.q[item.sentIdx].w[item.wordIdx];
+    L.ck=true;
+    L.ok=(L.mo[L.m]===x.m && L.fo[L.f]===x.f);
+    if(L.ok){
+      L.xp+=12;stats.xp+=12;saveStats();
+      SFX.okWord();
+      triggerAnim("happy_sparkle");
+    }else{
+      L.h=Math.max(0,L.h-1);
+      L.revQueue.push({...item,wasMissed:true});
+      SFX.bad();
+      triggerAnim("sad_miss");
+    }
+  }
+  if(L.ck){
+    stats.tot=(stats.tot||0)+1;if(L.ok)stats.hit=(stats.hit||0)+1;
+    if(L.phase==="main"&&L.ok&&L.j>=L.q[L.i].w.length){const t=L.q[L.i].t;stats.done[t]=(stats.done[t]||0)+1;}
+    saveStats();
+  }
+  show();
+}
+
+function retryCurrentStep(){
+  if(!L)return;
+  SFX.tap();
+  L.ck=false;
+  L.ok=false;
+  L.m=-1;
+  L.f=-1;
+  L.tr=[];
+  triggerAnim("thinking_ponder");
+  show();
+}
+
+function advanceStep(){
+  if(!L)return;
+  SFX.tap();
+  if(L.h<=0){
+    L.fin=1;
+    setEnd(false);
+    SFX.bad();
+    return show();
+  }
+  if(L.phase==="main"){
+    const s=L.q[L.i];
+    L.dn++;
+    if(L.j<s.w.length){
+      L.j++;
+    }else{
+      L.i++;
+      L.j=0;
+    }
+    if(L.i>=L.q.length){
+      // Preparar repaso general OPCIONAL (incluye falladas + selección de palabras clave)
+      const extras=[];
+      L.q.forEach((sent,si)=>{
+        sent.w.forEach((_,wi)=>{
+          if(!L.missedPool.some(p=>p.sentIdx===si && p.wordIdx===wi)){
+            extras.push({sentIdx:si,wordIdx:wi,wasMissed:false});
+          }
+        });
+      });
+      const basePool=L.missedPool.map(p=>({...p,wasMissed:true}));
+      const fillCount=Math.max(0, 5 - basePool.length);
+      L.revQueue=[...basePool, ...sh(extras).slice(0,fillCount)];
+      L.phase="choice";
+      L.revPos=0;
+      triggerAnim("happy_nod");
+    }
+    setup();
+    return show();
+  }
+  if(L.phase==="review"){
+    L.revPos++;
+    if(L.revPos>=L.revQueue.length){
+      winSession(true);
+      return show();
+    }
+    setup();
+    return show();
+  }
+}
+
+
+/* ==================== FINAL DE SESIÓN: VICTORIA / ÁNIMO CON MASCOTAS ==================== */
+let lastEndMascot=null;
+const WIN_HEAD=["¡Felicidades, campeón!","¡Fruto cosechado!","¡Qué gran trabajo!","¡Lo lograste!","¡Triunfo en el Foro!"];
+const LOSE_HEAD=["Nunca te rindas","¡Casi lo logras!","La próxima será tuya","Los errores también enseñan"];
+const ENC=["Cada error es un paso hacia el dominio. ¡Inténtalo otra vez!","Respira, repasa el enunciado y vuelve a la carga. ¡Tú puedes!","Hasta los mejores latinistas fallaban al principio. ¡Ánimo!","Mañana tus neuronas lo recordarán mejor. ¡Sigue practicando!"];
+const WIN_ANIMS=["victory_laurel","victory_jump","victory_spin","victory_fanfare","ecstatic_dance","ecstatic_cheer","happy_hop"];
+const LOSE_ANIMS=["sad_teardrop","sad_teardrop","defeat_slump","sad_droop","defeat_dizzy","sad_sigh"];
+function setEnd(won){
+  const ids=Object.keys(MASCOTS).filter(k=>k!==lastEndMascot),id=sh(ids)[0],m=MASCOTS[id];
+  lastEndMascot=id;
+  const pool=won?[...(m.quotes.victory||[]),...(m.quotes.ecstatic_sentence||[])]:[...(m.quotes.defeat||[]),...ENC];
+  L.endId=id;
+  L.endAnim=sh(won?WIN_ANIMS:LOSE_ANIMS)[0];
+  L.endHead=sh(won?WIN_HEAD:LOSE_HEAD)[0];
+  L.endMsg=sh(pool)[0];
+  triggerAnim(L.endAnim);
+}
+function winSession(withReview){
+  L.fin=1;
+  stats.sessions++;
+  if(withReview){stats.xp+=35;L.xp+=35;}
+  L.reviewed=withReview;
+  if(L.fruit>=0){
+    const st=L.h>=8?3:L.h>=5?2:1,prev=stats.tree[L.fruit]||0;
+    L.stars=st;L.newUnlock=(prev===0&&L.fruit+1<FRUITS.length);
+    stats.tree[L.fruit]=Math.max(prev,st);
+    selFruit=L.newUnlock?L.fruit+1:L.fruit;
+    spinFruit=selFruit;
+  }
+  touchStreak();
+  saveStats();
+  setEnd(true);
+  SFX.fanfare();
+  triggerConfetti();
+}
+function renderEnd(){
+  const won=L.h>0,fr=L.fruit>=0?FRUITS[L.fruit]:null,lvNow=level(),id=L.endId||getActiveMascot().id,m=MASCOTS[id];
+  const svg=renderCharacterSVG(id,L.endAnim||(won?"victory_laurel":"defeat_slump"),190);
+  const extra=`
+    <div class="end-chips">
+      <span class="end-chip">+${L.xp} XP</span>
+      <span class="end-chip">❤️ ${L.h}/10</span>
+      ${won&&fr?`<span class="end-chip gold">${starStr(L.stars)}</span>`:""}
+    </div>
+    ${won&&L.newUnlock?`<p class="end-note">🔓 Nuevo fruto desbloqueado: <b>${FRUITS[L.fruit+1].n}</b></p>`:""}
+    ${lvNow>L.lv0?`<p class="end-note">⬆️ ¡Nivel ${lvNow} · ${lvName(lvNow)}! Ahora cada fruto tiene ${nEx()} ejercicios.</p>`:""}
+    ${!won&&fr?`<p class="end-note">Termina con al menos 1 vida para cosechar el fruto.</p>`:""}`;
+  const stage=`
+    <div class="end-bubble">${L.endMsg}</div>
+    <div class="end-stage">
+      ${won?`<i class="sp s1"></i><i class="sp s2"></i><i class="sp s3"></i>`:`<span class="tear t1">💧</span><span class="tear t2">💧</span>`}
+      <div class="end-mascot">${svg}</div>
+      ${won?`<div class="end-base"></div>`:`<div class="end-spot"></div>`}
+    </div>
+    <div class="end-name">${m.name} · ${m.role.split(" · ")[0]}</div>`;
+  return `<div class="end-scene ${won?"win":"lose"} anim-pop">
+    ${won?`<div class="end-card"><h2 class="end-h">${L.endHead}</h2>${stage}</div>`:`<h2 class="end-h">${L.endHead}</h2>${stage}`}
+    ${extra}
+    <button class="go-btn" data-a="quit">Continuar</button>
+    <button class="go-sec" data-a="${fr?"startFruit":"start"}" ${fr?`data-v="${L.fruit}"`:""}>${fr?"🔄 Repetir fruto":"🔄 Otra práctica libre"}</button>
+  </div>`;
+}
+function renderChoice(){
+  const id=getActiveMascot().id,m=MASCOTS[id];
+  return `<div class="end-scene choice anim-pop">
+    <h2 class="end-h">¡Ejercicios completados!</h2>
+    <div class="end-bubble">El repaso es opcional: gana XP extra, pero puedes cosechar el fruto ya, aunque hayas fallado alguna respuesta.</div>
+    <div class="end-stage"><div class="end-mascot">${renderCharacterSVG(id,"happy_hop",170)}</div><div class="end-spot"></div></div>
+    <div class="end-chips"><span class="end-chip">❤️ ${L.h}/10</span><span class="end-chip">${L.revQueue.length} palabras de repaso</span></div>
+    <button class="go-btn" data-a="skipReview">⏭ Saltar repaso y cosechar</button>
+    <button class="go-sec" data-a="startReview">🔁 Hacer repaso (+35 XP extra)</button>
+  </div>`;
+}
+
+/* ==================== RENDER DE COMPONENTES ==================== */
+function renderMascotCompact(){
+  const m=getActiveMascot();
+  const bucket=animToQuoteBucket(currentAnim);
+  const qList=m.quotes[bucket]||m.quotes.idle;
+  const say=qList[currentQuoteIdx%qList.length];
+  let tone="";
+  if(bucket==="happy_word"||bucket==="ecstatic_sentence"||bucket==="victory")tone="tone-happy";
+  else if(bucket==="sad_miss"||bucket==="defeat")tone="tone-bad";
+  else if(bucket==="nervous_low")tone="tone-nervous";
+  else if(bucket==="thinking")tone="tone-think";
+
+  return `<div class="mascot-bar ${tone}">
+    <div class="mascot-avatar" data-a="petMascot" title="Toca a ${m.name} para interactuar">
+      ${renderCharacterSVG(m.id, currentAnim, 72)}
+    </div>
+    <div class="mascot-bubble">
+      <div class="mascot-meta">
+        <span class="mascot-name">${m.name}</span>
+        <span class="mascot-role">${m.trait}</span>
+        <span class="mascot-anim-tag">✨ ${currentAnim}</span>
+      </div>
+      <div class="mascot-say">${say}</div>
+    </div>
+  </div>`;
+}
+
+function renderWelcome(){
+  const _ps=petSpin;petSpin=false;
+  const m=getActiveMascot();
+  const bucket=animToQuoteBucket(currentAnim);
+  const qList=m.quotes[bucket]||m.quotes.idle;
+  const say=qList[currentQuoteIdx%qList.length];
+
+  $("#iface1").innerHTML=`
+    <div class="welcome-hero anim-view">
+      <div class="arch-ribbon"></div>
+      <div class="temple-col left"></div>
+      <div class="temple-col right"></div>
+      <div class="ambient-particles">
+        <span class="particle p1">🫒</span>
+        <span class="particle p2">🌿</span>
+        <span class="particle p3">✨</span>
+        <span class="particle p4">🍃</span>
+        <span class="particle p5">🏛️</span>
+      </div>
+
+      <div class="stage-wrap">
+        <div class="laurel-ring tilt ${_ps?"spin3d":""}" data-tilt="20" data-a="petMascot" title="Toca a ${m.name}">
+          ${renderCharacterSVG(m.id, currentAnim, 130)}
+          <span class="pet-hint">👆 Tócame</span>
+        </div>
+        <div class="marble-pedestal"></div>
+      </div>
+
+      <div class="badge-phase">🫒 ${m.name} · ${m.role}</div>
+      <h1 class="welcome-title">Latín: analiza oraciones</h1>
+      <p class="welcome-sub">Domina morfología con <b>enunciado completo</b> y sintaxis en el <b>árbol de frutos</b>: cada fruto es una sesión de <b>5 a 10 ejercicios</b> según tu nivel, con <b>repaso opcional</b>, <b>10 vidas</b> y frutos que se desbloquean poco a poco.</p>
+      <div class="quote-pill">
+        <span class="catchphrase-tag">${m.catchphrase}</span>
+        «${say}»
+      </div>
+
+      <div class="stats-grid">
+        <div class="stat-box tilt" data-tilt="16"><b>Nv ${level()}</b><span>${stats.xp} XP</span></div>
+        <div class="stat-box tilt" data-tilt="16"><b>${stats.sessions}</b><span>Sesiones</span></div>
+        <div class="stat-box tilt" data-tilt="16"><b>${stats.fcDone.length}/${FLASHCARDS.length}</b><span>Flashcards 3D</span></div>
+        <div class="stat-box tilt" data-tilt="16"><b>🔥 ${stats.streak||0}</b><span>Racha (días)</span></div>
+      </div>
+
+      <div class="lab" style="text-align:center;margin-top:6px">Elenco romano (6 personajes con personalidad única · 34 animaciones)</div>
+      <div class="cast-strip">
+        ${Object.values(MASCOTS).map(mc=>{
+          const active=(m.id===mc.id);
+          const tag=mc.id==="olivius"?"Guía":mc.id==="lupilla"?"Casos":mc.id==="bubo"?"Subord.":mc.id==="aquila"?"Particip.":mc.id==="thespis"?"Literat.":"Cuaderno";
+          return `<button class="cast-chip ${active?"pick":""}" data-a="pickCast" data-v="${mc.id}">
+            ${renderCharacterSVG(mc.id, active?currentAnim:"idle_breathe", 48)}
+            <span>${mc.name}</span>
+            <small>${tag}</small>
+            <span class="cast-trait">${mc.trait.split(" ")[0]}</span>
+          </button>`;
+        }).join("")}
+      </div>
+
+      <div class="hub-actions">
+        <button class="btn" data-a="openTab" data-v="p">🌳 Árbol de sesiones</button>
+        <button class="btn blue" data-a="openTab" data-v="g">🏆 Mi progreso</button>
+        <button class="btn blue" data-a="openTab" data-v="lit">🎭 Literatura, Quiz &amp; FC 3D</button>
+        <button class="btn gold" data-a="openTab" data-v="m">📜 Mi análisis</button>
+        <button class="btn g" data-a="toggleIface">🏛️ Ir al espacio de trabajo</button>
+      </div>
+    </div>
+
+    <div class="anim-studio">
+      <div style="display:flex;justify-content:space-between;align-items:center;gap:8px;flex-wrap:wrap">
+        <div>
+          <b>Estudio de expresiones de ${m.name}</b>
+          <div style="font-size:13px;color:var(--mut)">Animación activa: <span style="color:var(--pimiento);font-weight:800">${currentAnim}</span> (${ANIM_LIST.length} estados)</div>
+        </div>
+        <div style="display:flex;gap:6px">
+          <button class="tag-btn" data-a="prevAnim">← Anterior</button>
+          <button class="tag-btn" data-a="randAnim">🎲 Aleatoria</button>
+        </div>
+      </div>
+      <div class="anim-grid">
+        ${ANIM_LIST.map(an=>`<button class="anim-btn ${currentAnim===an?"cur-anim":""}" data-a="setAnim" data-v="${an}">${an}</button>`).join("")}
+      </div>
+    </div>`;
+}
+
+function renderPractice(){
+  if(!L)return renderTree();
+
+  if(L.fin)return renderEnd();
+  if(L.phase==="choice")return renderChoice();
+
+  const heartsVisual="❤️".repeat(Math.min(5,Math.ceil(L.h/2)))+"🤍".repeat(Math.max(0,5-Math.ceil(L.h/2)));
+
+  /* FASE 1: SESIÓN PRINCIPAL (5 EJERCICIOS) */
+  if(L.phase==="main"){
+    const s=L.q[L.i];
+    const tr=L.j>=s.w.length;
+    const x=s.w[L.j];
+    const catLabel=s.c==="bas"?"Casos y declinaciones":s.c==="sub"?"Oración subordinada":"Participios, infinitivos y deponentes";
+    const canStepBack=(L.j>0 || L.i>0) && !L.ck;
+
+    let h=`<div class="top">
+      <button data-a="quit" title="Salir de la sesión" aria-label="Salir">✕</button>
+      <div class="bar"><i style="width:${(L.dn/L.tot)*100}%"></i></div>
+      <div class="lives-pill ${L.h<=2?"low":""}">
+        <span>❤️ ${L.h}/10</span>
+        <span class="hearts-mini">${heartsVisual}</span>
+      </div>
+    </div>`;
+
+    h+=`<div style="display:flex;align-items:center;justify-content:space-between;gap:8px;flex-wrap:wrap;margin-bottom:8px">
+      <div class="badge-phase" style="margin:0">Ejercicio ${L.i+1} de ${L.q.length} · ${catLabel}</div>
+      <button class="back-btn" data-a="stepBack" ${canStepBack?"":"disabled"} title="Retroceder a la palabra o paso anterior">← Atrás</button>
+    </div>`;
+
+    h+=`<div class="sent">${s.w.map((y,k)=>{
+      const st=L.wordStatus[`${L.i}-${k}`];
+      const cls = k===L.j&&!tr ? "cur" : st==="skip" ? "skip" : (k<L.j||tr) ? "done" : "";
+      return `<span class="w-tok ${cls}">${y.l}</span>`;
+    }).join("")}</div>`;
+
+    if(!tr){
+      h+=`<div class="card anim-view">
+        <div style="display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:6px">
+          <div style="font-size:14px;font-weight:800;color:var(--mut)">Palabra ${L.j+1} de ${s.w.length}</div>
+          <span class="tag-btn on">Analizando: <b>${x.l}</b></span>
+        </div>
+        <div class="lab">1. Morfología (con enunciado completo)</div>
+        <div class="opts">${L.mo.map((o,idx)=>`<button class="opt ${L.m===idx?"sel"+(L.ck?" spin3d":""):""}" data-a="pick" data-v="m${idx}" ${L.ck?"disabled":""}><span class="k-num">${idx+1}</span><span>${o}</span></button>`).join("")}</div>
+        <div class="lab">2. Función sintáctica</div>
+        <div class="opts">${L.fo.map((o,idx)=>`<button class="opt ${L.f===idx?"sel"+(L.ck?" spin3d":""):""}" data-a="pick" data-v="f${idx}" ${L.ck?"disabled":""}><span class="k-num">${String.fromCharCode(65+idx)}</span><span>${o}</span></button>`).join("")}</div>
+        ${!L.ck?`<button class="btn" style="width:100%;margin-top:6px" data-a="check" ${(L.m<0||L.f<0)?"disabled":""}>Comprobar palabra</button>`:""}
+      </div>`;
+    }else{
+      h+=`<div class="card anim-view">
+        <div style="font-size:15px;font-weight:900;margin-bottom:6px">Traduce la oración al español ordenando las fichas:</div>
+        <div class="tr-box">
+          ${L.tr.length?L.tr.map((idx,pos)=>`<button class="chip" data-a="rmTr" data-v="${pos}" ${L.ck?"disabled":""}>${L.b[idx]}</button>`).join(""):`<span style="color:var(--mut);font-size:13.5px;font-weight:700">Toca las palabras inferiores en orden...</span>`}
+        </div>
+        <div class="tr-bank">
+          ${L.b.map((w,idx)=>`<button class="chip ${L.tr.includes(idx)?"used":""}" data-a="addTr" data-v="${idx}" ${L.ck?"disabled":""}>${w}</button>`).join("")}
+        </div>
+        ${!L.ck?`<div style="display:flex;gap:8px;margin-top:12px">
+          <button class="btn g" data-a="clearTr" ${!L.tr.length?"disabled":""}>↺ Limpiar</button>
+          <button class="btn" style="flex:1" data-a="check" ${!L.tr.length?"disabled":""}>Comprobar traducción</button>
+        </div>`:""}
+      </div>`;
+    }
+
+    if(L.ck){
+      const sol = !tr ? `${x.m} → ${x.f}` : s.t;
+      h+=`<div class="fb-banner ${L.ok?"ok":"bad"}">
+        <div class="fb-inner">
+          <div class="fb-title">${L.ok?"✅ ¡Optime! Respuesta correcta":"❌ ¡Eheu! No coincide exactamente"}</div>
+          <div class="fb-desc">${L.ok ? `Solución confirmada: <b>${sol}</b>` : `Solución correcta: <b>${sol}</b>. Puedes corregir este paso ahora mismo o continuar directamente con el siguiente.`}</div>
+          <div class="fb-actions">
+            ${!L.ok ? `<button class="btn gold" data-a="retry">↺ Corregir este ejercicio</button>` : ""}
+            <button class="btn ${L.ok?"":"blue"}" data-a="next">${L.ok ? "Continuar →" : "Seguir con el siguiente →"}</button>
+          </div>
+        </div>
+      </div>`;
+    }
+    return h;
+  }
+
+  /* FASE 2: REPASO GENERAL (OPCIONAL) */
+  if(L.phase==="review"){
+    const item=L.revQueue[L.revPos];
+    const s=L.q[item.sentIdx];
+    const x=s.w[item.wordIdx];
+    const pct=(L.revPos/L.revQueue.length)*100;
+    const canRevBack=(L.revPos>0 && !L.ck);
+
+    let h=`<div class="top">
+      <button data-a="quit" title="Salir del repaso" aria-label="Salir">✕</button>
+      <div class="bar rev"><i style="width:${pct}%"></i></div>
+      <div class="lives-pill ${L.h<=2?"low":""}">
+        <span>❤️ ${L.h}/10</span>
+        <span class="hearts-mini">${heartsVisual}</span>
+      </div>
+    </div>`;
+
+    h+=`<div style="display:flex;align-items:center;justify-content:space-between;gap:8px;flex-wrap:wrap;margin-bottom:8px">
+      <div class="badge-phase rev" style="margin:0">🔁 Repaso general (${L.revPos+1} de ${L.revQueue.length})${item.wasMissed?" · Refuerzo":""}</div>
+      <div style="display:flex;gap:6px"><button class="back-btn" data-a="revBack" ${canRevBack?"":"disabled"}>← Atrás</button><button class="back-btn" data-a="skipReview">⏭ Saltar repaso</button></div>
+    </div>`;
+
+    h+=`<div class="sent">${s.w.map((y,k)=>`<span class="w-tok ${k===item.wordIdx?"cur":""}">${y.l}</span>`).join("")}</div>`;
+
+    h+=`<div class="card anim-view">
+      <div class="lab">1. Morfología (con enunciado)</div>
+      <div class="opts">${L.mo.map((o,idx)=>`<button class="opt ${L.m===idx?"sel"+(L.ck?" spin3d":""):""}" data-a="pick" data-v="m${idx}" ${L.ck?"disabled":""}><span class="k-num">${idx+1}</span><span>${o}</span></button>`).join("")}</div>
+      <div class="lab">2. Función sintáctica</div>
+      <div class="opts">${L.fo.map((o,idx)=>`<button class="opt ${L.f===idx?"sel"+(L.ck?" spin3d":""):""}" data-a="pick" data-v="f${idx}" ${L.ck?"disabled":""}><span class="k-num">${String.fromCharCode(65+idx)}</span><span>${o}</span></button>`).join("")}</div>
+      ${!L.ck?`<button class="btn" style="width:100%;margin-top:6px" data-a="check" ${(L.m<0||L.f<0)?"disabled":""}>Comprobar repaso</button>`:""}
+    </div>`;
+
+    if(L.ck){
+      const sol=`${x.m} → ${x.f}`;
+      h+=`<div class="fb-banner ${L.ok?"ok":"bad"}">
+        <div class="fb-inner">
+          <div class="fb-title">${L.ok?"✅ ¡Repaso superado!":"❌ Repaso fallado"}</div>
+          <div class="fb-desc">Solución: <b>${sol}</b></div>
+          <div class="fb-actions">
+            ${!L.ok ? `<button class="btn gold" data-a="retry">↺ Corregir ahora</button>` : ""}
+            <button class="btn ${L.ok?"":"blue"}" data-a="next">${L.ok ? "Siguiente →" : "Seguir adelante →"}</button>
+          </div>
+        </div>
+      </div>`;
+    }
+    return h;
+  }
+}
+
+function renderLit(){
+  const _dir=fcDir;fcDir=null;
+  const fc=FLASHCARDS[fcIdx];
+  const isDone=stats.fcDone.includes(fcIdx);
+
+  let h=`<div class="card anim-view">
+    <div style="display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:6px">
+      <div class="badge-phase" style="margin:0">🃏 Flashcards 3D Interactivas (${fcIdx+1}/${FLASHCARDS.length})</div>
+      <button class="tag-btn ${isDone?"on":""}" data-a="fcMark">${isDone?"✅ Aprendida":"☆ Marcar aprendida"}</button>
+    </div>
+
+    <div class="fc-scene tilt ${_dir?"in-"+_dir:""}" data-tilt="14" data-a="fcFlip" title="Haz clic para voltear la tarjeta en 3D">
+      <div class="fc-card-3d ${fcFlipped?"is-flipped":""}">
+        <div class="fc-face fc-front">
+          <span class="fc-tag">${fc.tag}</span>
+          <span class="fc-flip-icon">🔄 Toca para voltear</span>
+          <div style="font-size:22px;font-weight:900;margin-top:10px">${fc.q}</div>
+          <div style="font-size:13px;color:var(--mut);margin-top:8px">Pulsa sobre la tarjeta para ver la explicación</div>
+        </div>
+        <div class="fc-face fc-back">
+          <span class="fc-tag">Respuesta · ${fc.tag}</span>
+          <span class="fc-flip-icon">🔄 Volver al frente</span>
+          <div style="font-size:15.5px;font-weight:800;line-height:1.45;margin-top:12px">${fc.a}</div>
+        </div>
+      </div>
+    </div>
+
+    <div style="display:flex;gap:8px;justify-content:space-between">
+      <button class="back-btn" data-a="fcPrev">← Anterior</button>
+      <button class="btn gold" data-a="fcFlip">🔄 Voltear tarjeta</button>
+      <button class="back-btn" data-a="fcNext">Siguiente →</button>
+    </div>
+  </div>`;
+
+  /* Quiz de literatura */
+  if(!qzState){
+    h+=`<div class="card anim-view" style="display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap">
+      <div>
+        <div class="badge-phase rev" style="margin-bottom:4px">🎭 Quiz de Literatura y Gramática</div>
+        <div style="font-weight:900;font-size:16px">Pon a prueba tus conocimientos (${LIT_QUIZ.length} preguntas)</div>
+      </div>
+      <button class="btn blue" data-a="qzStart">▶ Iniciar Quiz</button>
+    </div>`;
+  }else if(qzState.fin){
+    h+=`<div class="card anim-pop" style="text-align:center">
+      <h3>🎭 Resultado del Quiz: ${qzState.score}/${qzState.q.length}</h3>
+      <button class="btn blue" data-a="qzStart">🔄 Repetir Quiz</button>
+    </div>`;
+  }else{
+    const item=qzState.q[qzState.i];
+    h+=`<div class="card anim-view">
+      <div class="top">
+        <div class="bar"><i style="width:${(qzState.i/qzState.q.length)*100}%"></i></div>
+        <span>${qzState.i+1}/${qzState.q.length}</span>
+      </div>
+      <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:6px">
+        <span class="badge-phase" style="margin:0">🎭 Quiz de Literatura</span>
+        <button class="back-btn" data-a="qzBack" ${qzState.i>0&&!qzState.ck?"":"disabled"}>← Atrás</button>
+      </div>
+      <h3 style="margin:6px 0 10px">${item.q}</h3>
+      <div class="opts">${item.o.map((o,idx)=>`<button class="opt ${qzState.sel===idx?"sel":""}" data-a="qzPick" data-v="${idx}" ${qzState.ck?"disabled":""}><span class="k-num">${idx+1}</span><span>${o}</span></button>`).join("")}</div>
+      ${!qzState.ck
+        ? `<button class="btn blue" style="width:100%" data-a="qzCheck" ${qzState.sel===null?"disabled":""}>Comprobar</button>`
+        : `<div style="margin-top:8px;padding:10px;border-radius:12px;background:${qzState.ok?"var(--okb)":"var(--badb)"};font-weight:800">
+            ${qzState.ok?"✅ ¡Correcto!":"❌ Respuesta correcta: "+item.o[item.c]}
+            <div style="margin-top:8px"><button class="btn" data-a="qzNext">Siguiente →</button></div>
+          </div>`
+      }
+    </div>`;
+  }
+
+  /* Apuntes rápidos */
+  h+=`<div class="lit-sec">
+    <h4>📜 Esquema rápido: Teatro y Épica en Roma</h4>
+    <ul>
+      <li><b>Orígenes teatrales:</b> <i>Fescennini</i>, <i>Satura</i> dramática y <i>Fabula Atellana</i> (personajes tipo: Maccus, Bucco, Pappus).</li>
+      <li><b>Comedia (Fabula Palliata):</b> <b>Plauto</b> (vis cómica, <i>servus callidus</i>, musicalidad) y <b>Terencio</b> (humanitas, psicología, estilo cuidado).</li>
+      <li><b>Épica latina:</b> Livio Andrónico (<i>Odusia</i>), Nevio (<i>Bellum Poenicum</i>), <b>Ennio</b> (<i>Annales</i> en hexámetros) y <b>Virgilio</b> (<i>Eneida</i>).</li>
+    </ul>
+  </div>`;
+  return h;
+}
+
+function renderMyAnalysis(){
+  return `<div class="card anim-view">
+    <div class="badge-phase">✒️ Cuaderno del Escriba</div>
+    <h3 style="margin:4px 0 8px">Analiza tu propia oración latina</h3>
+    <div style="display:flex;gap:8px;margin-bottom:10px">
+      <input type="text" id="mySentIn" placeholder="Ej: Puella rosam pulchram poetae dat." value="${myInput.replace(/"/g,"&quot;")}">
+      <button class="btn gold" data-a="splitMy">Dividir</button>
+    </div>
+    ${myWords.length?`
+      <div class="sent">${myWords.map((w,idx)=>`<button class="w-tok ${mySelected===idx?"cur":""}" data-a="selMyW" data-v="${idx}">${w.tok}</button>`).join("")}</div>
+      <div class="lab">Morfología (enunciado y accidente) de «${myWords[mySelected].tok}»</div>
+      <input type="text" id="myMorphIn" placeholder="Ej: Sustantivo (puella, -ae f.) · Nom. sg." value="${myWords[mySelected].morph.replace(/"/g,"&quot;")}">
+      <div class="lab">Función sintáctica</div>
+      <input type="text" id="myFuncIn" placeholder="Ej: Sujeto / Complemento directo..." value="${myWords[mySelected].func.replace(/"/g,"&quot;")}">
+      <div style="display:flex;gap:8px;margin-top:12px">
+        <button class="btn" style="flex:1" data-a="saveMyNote">💾 Guardar en mi archivo</button>
+      </div>
+    `:`<p style="color:var(--mut);font-size:14px">Escribe arriba una oración en latín y pulsa <b>Dividir</b> para etiquetar cada palabra.</p>`}
+  </div>
+  ${stats.customNotes.length?`<div class="card">
+    <div class="lab" style="margin-top:0">Oraciones guardadas (${stats.customNotes.length})</div>
+    ${stats.customNotes.map((n,idx)=>`<div style="padding:10px;border:1.5px solid var(--line);border-radius:12px;margin-bottom:8px">
+      <div style="display:flex;justify-content:space-between;align-items:center">
+        <b>${n.sentence}</b>
+        <button class="tag-btn" data-a="delMyNote" data-v="${idx}">🗑️</button>
+      </div>
+      <div style="font-size:13px;color:var(--mut);margin-top:4px">${n.words.map(w=>`<b>${w.tok}</b> (${w.morph||"—"} · ${w.func||"—"})`).join(" | ")}</div>
+    </div>`).join("")}
+  </div>`:""}`;
+}
+
+/* ==================== RENDER PRINCIPAL ==================== */
+function show(){
+  $("#xpBadge").textContent=`⭐ ${stats.xp} XP`;
+  $("#ifaceBtn").textContent = iface==="welcome" ? "🏛️ Trabajar" : "🫒 Portada";
+  if(thm==="dark")document.documentElement.setAttribute("data-theme","dark");
+  else if(thm==="light")document.documentElement.setAttribute("data-theme","light");
+  else document.documentElement.removeAttribute("data-theme");
+
+  if(iface==="welcome"){
+    $("#iface1").style.display="block";
+    $("#iface2").style.display="none";
+    renderWelcome();
+  }else{
+    $("#iface1").style.display="none";
+    $("#iface2").style.display="block";
+    $("#iface2").innerHTML=`
+      <div class="nav-subbar">
+        <button class="back-btn" data-a="goWelcome">← Volver a Portada</button>
+        <span style="font-size:12px;font-weight:800;color:var(--mut)">Espacio de estudio interactivo</span>
+      </div>
+      <div class="tabs" id="tabs">
+        ${[["p","🌳 Árbol"],["g","🏆 Progreso"],["lit","🎭 Literatura"],["m","📜 Análisis"]].map(([k,n])=>`<button class="btn g ${tab===k?"on":""}" data-a="tab" data-v="${k}">${n}</button>`).join("")}
+      </div>
+      ${renderMascotCompact()}
+      <div id="v"></div>`;
+    const v=$("#v");
+    if(tab==="p")v.innerHTML=renderPractice();
+    else if(tab==="g")v.innerHTML=renderProgress();
+    else if(tab==="lit")v.innerHTML=renderLit();
+    else v.innerHTML=renderMyAnalysis();
+  }
+}
+
+/* ==================== DELEGACIÓN DE EVENTOS ==================== */
+const ACTIONS={
+  goWelcome:()=>{SFX.tap();iface="welcome";triggerAnim("pet_wave");show();},
+  toggleIface:()=>{SFX.tap();iface=iface==="welcome"?"work":"welcome";triggerAnim("idle_breathe");show();},
+  toggleSnd:()=>{snd=!snd;$("#sndBtn").textContent=snd?"🔊":"🔇";if(snd)SFX.tap();},
+  toggleThm:()=>{SFX.tap();thm=thm==="auto"?"dark":thm==="dark"?"light":"auto";lsSet("olivius_thm",thm);show();},
+  petMascot:()=>{SFX.animSwitch();petSpin=true;triggerAnim(sh(["pet_boop","pet_giggle","pet_wave","pet_cheer","idle_wink"])[0]);show();},
+  pickCast:id=>{SFX.animSwitch();selectedMascotOverride=id;triggerAnim("pet_wave");show();},
+  setAnim:an=>{SFX.animSwitch();triggerAnim(an);show();},
+  prevAnim:()=>{SFX.animSwitch();const idx=ANIM_LIST.indexOf(currentAnim);triggerAnim(ANIM_LIST[(idx-1+ANIM_LIST.length)%ANIM_LIST.length]);show();},
+  randAnim:()=>{SFX.animSwitch();triggerAnim(sh(ANIM_LIST)[0]);show();},
+  openTab:k=>{SFX.tap();iface="work";tab=k;selectedMascotOverride=null;triggerAnim("idle_breathe");show();},
+  tab:k=>{SFX.tap();tab=k;selectedMascotOverride=null;triggerAnim("idle_breathe");show();},
+  start:()=>startL(null,-1),
+  startReview:()=>{if(!L||L.phase!=="choice")return;SFX.tap();L.phase="review";L.revPos=0;triggerAnim("thinking_scan");setup();show();},
+  skipReview:()=>{if(!L||L.fin)return;SFX.tap();winSession(false);show();},
+  flipBadge:(v,el)=>{SFX.flip();const n=el&&el.querySelector(".bdg-in");if(n)n.classList.toggle("is-flipped");},
+  pickFruit:v=>{SFX.tap();selFruit=+v;spinFruit=+v;triggerAnim(frOpen(+v)?"happy_nod":"idle_curious");show();},
+  startFruit:v=>{if(frOpen(+v))startFruit(+v);},
+  quit:()=>{SFX.tap();L=null;triggerAnim("idle_breathe");show();},
+  stepBack:()=>{
+    if(!L||L.phase!=="main"||L.ck)return;
+    SFX.tap();
+    if(L.j>0){L.j--;L.dn=Math.max(0,L.dn-1);}
+    else if(L.i>0){L.i--;L.j=L.q[L.i].w.length;L.dn=Math.max(0,L.dn-1);}
+    triggerAnim("idle_curious");setup();show();
+  },
+  revBack:()=>{
+    if(!L||L.phase!=="review"||L.ck||L.revPos<=0)return;
+    SFX.tap();L.revPos--;triggerAnim("idle_curious");setup();show();
+  },
+  pick:v=>{SFX.tap();L[v[0]]=+v.slice(1);triggerAnim(sh(["thinking_ponder","thinking_chin","thinking_scan","thinking_tilt"])[0]);show();},
+  addTr:v=>{SFX.tap();L.tr.push(+v);show();},
+  rmTr:v=>{SFX.tap();L.tr.splice(+v,1);show();},
+  clearTr:()=>{SFX.tap();L.tr=[];show();},
+  check:checkAnswer,
+  retry:retryCurrentStep,
+  next:advanceStep,
+  /* Flashcards 3D */
+  fcFlip:()=>{SFX.flip();fcFlipped=!fcFlipped;const c=document.querySelector(".fc-card-3d");if(c)c.classList.toggle("is-flipped",fcFlipped);else show();},
+  fcPrev:()=>{SFX.tap();fcDir="prev";fcFlipped=false;fcIdx=(fcIdx-1+FLASHCARDS.length)%FLASHCARDS.length;show();},
+  fcNext:()=>{SFX.tap();fcDir="next";fcFlipped=false;fcIdx=(fcIdx+1)%FLASHCARDS.length;show();},
+  fcMark:()=>{
+    SFX.okWord();
+    const pos=stats.fcDone.indexOf(fcIdx);
+    if(pos>=0)stats.fcDone.splice(pos,1);
+    else{stats.fcDone.push(fcIdx);stats.xp+=5;}
+    saveStats();show();
+  },
+  /* Quiz Literatura */
+  qzStart:()=>{SFX.tap();qzState={q:sh(LIT_QUIZ),i:0,sel:null,ck:false,ok:false,score:0,fin:false};show();},
+  qzBack:()=>{if(!qzState||qzState.ck||qzState.i<=0)return;SFX.tap();qzState.i--;qzState.sel=null;show();},
+  qzPick:v=>{SFX.tap();qzState.sel=+v;triggerAnim("thinking_ponder");show();},
+  qzCheck:()=>{
+    if(!qzState||qzState.sel===null)return;
+    const item=qzState.q[qzState.i];
+    qzState.ck=true;
+    qzState.ok=(qzState.sel===item.c);
+    if(qzState.ok){qzState.score++;stats.xp+=10;saveStats();SFX.okWord();triggerAnim("happy_sparkle");}
+    else{SFX.bad();triggerAnim("sad_miss");}
+    show();
+  },
+  qzNext:()=>{
+    SFX.tap();qzState.i++;qzState.sel=null;qzState.ck=false;
+    if(qzState.i>=qzState.q.length){qzState.fin=true;SFX.fanfare();triggerConfetti();triggerAnim("victory_laurel");}
+    show();
+  },
+  /* Mi análisis */
+  splitMy:()=>{
+    const inp=$("#mySentIn");
+    myInput=inp?inp.value.trim():"";
+    if(!myInput)return;
+    SFX.tap();
+    myWords=myInput.split(/\s+/).map(tok=>({tok,morph:"",func:""}));
+    mySelected=0;
+    triggerAnim("thinking_chin");
+    show();
+  },
+  selMyW:v=>{
+    const mIn=$("#myMorphIn"),fIn=$("#myFuncIn");
+    if(myWords[mySelected]){
+      if(mIn)myWords[mySelected].morph=mIn.value.trim();
+      if(fIn)myWords[mySelected].func=fIn.value.trim();
+    }
+    SFX.tap();mySelected=+v;show();
+  },
+  saveMyNote:()=>{
+    const mIn=$("#myMorphIn"),fIn=$("#myFuncIn");
+    if(myWords[mySelected]){
+      if(mIn)myWords[mySelected].morph=mIn.value.trim();
+      if(fIn)myWords[mySelected].func=fIn.value.trim();
+    }
+    stats.customNotes.unshift({sentence:myInput,words:JSON.parse(JSON.stringify(myWords))});
+    stats.xp+=15;saveStats();
+    SFX.okSent();triggerConfetti();triggerAnim("ecstatic_cheer");
+    show();
+  },
+  delMyNote:v=>{SFX.tap();stats.customNotes.splice(+v,1);saveStats();show();}
+};
+
+document.addEventListener("click",e=>{
+  const el=e.target.closest("[data-a]");
+  if(!el)return;
+  const act=el.dataset.a;
+  if(ACTIONS[act])ACTIONS[act](el.dataset.v,el);
+});
+
+/* Inclinación 3D según el puntero / el dedo */
+(()=>{
+  if(window.matchMedia&&matchMedia("(prefers-reduced-motion: reduce)").matches)return;
+  let cur=null;
+  const reset=el=>{if(el){el.classList.remove("moving");el.style.transform="";}};
+  const move=e=>{
+    const el=e.target.closest?e.target.closest(".tilt"):null;
+    if(cur&&cur!==el)reset(cur);
+    cur=el;if(!el)return;
+    const r=el.getBoundingClientRect(),px=(e.clientX-r.left)/r.width-.5,py=(e.clientY-r.top)/r.height-.5,mx=+el.dataset.tilt||10;
+    el.classList.add("moving");
+    el.style.transform=`perspective(900px) rotateX(${(-py*mx).toFixed(2)}deg) rotateY(${(px*mx).toFixed(2)}deg)`;
+  };
+  document.addEventListener("pointermove",move);
+  document.addEventListener("pointerdown",move);
+  ["pointerup","pointercancel"].forEach(t=>document.addEventListener(t,()=>{reset(cur);cur=null;}));
+})();
+
+/* ==================== OLIVO ELABORADO ==================== */
+let _olive="";
+function oliveSVG(){
+  if(_olive)return _olive;
+  let s=11;const R=()=>(s=(s*16807)%2147483647)/2147483647;
+  const B=[[50,40,30,24],[24,50,17,15],[76,50,17,15],[50,17,20,14],[28,26,14,11],[72,25,15,11],[50,60,17,11],[14,38,9,8],[86,38,9,8]];
+  const back=B.map(([x,y,a,b])=>`<ellipse cx="${x}" cy="${y}" rx="${a+3}" ry="${b+3}" class="ol-L0"/>`).join("");
+  const LL=["","",""];let ol="";
+  for(let i=0;i<820;i++){
+    const [x,y,a,b]=B[Math.floor(R()*B.length)],t=R()*6.283,r=Math.sqrt(R());
+    const px=(x+Math.cos(t)*a*r*1.08).toFixed(1),py=(y+Math.sin(t)*b*r*1.08).toFixed(1),c=R(),k=c<.3?0:c<.72?1:2;
+    LL[k]+=`<path class="ol-L${k}" transform="translate(${px} ${py}) rotate(${Math.round(R()*360)}) scale(${(.75+R()*.5).toFixed(2)})" d="M0 0Q1.9 -1.3 4.2 0Q1.9 1.3 0 0Z"/>`;
+  }
+  for(let i=0;i<46;i++){
+    const [x,y,a,b]=B[Math.floor(R()*B.length)],t=R()*6.283,r=Math.sqrt(R()),px=(x+Math.cos(t)*a*r).toFixed(1),py=(y+Math.sin(t)*b*r).toFixed(1);
+    ol+=`<ellipse cx="${px}" cy="${py}" rx="1.1" ry="1.6" fill="${R()<.5?"#3A2B45":"#6E8B2A"}"/><circle cx="${(+px-.3).toFixed(1)}" cy="${(+py-.5).toFixed(1)}" r=".35" fill="#fff" opacity=".6"/>`;
+  }
+  const tuft=x=>`<path class="ol-g" d="M${x} 122l.8-4 1 4 1.2-5 .8 5 1-3"/>`;
+  _olive=`<svg class="bg" viewBox="0 0 100 125" preserveAspectRatio="xMidYMid meet" aria-hidden="true">
+    <circle cx="84" cy="10" r="9" fill="var(--laurel)" opacity=".22"/>
+    <g opacity=".4" fill="var(--marble-d)"><rect x="5" y="98" width="5" height="23"/><rect x="3.5" y="96" width="8" height="3"/><rect x="89" y="104" width="4" height="17"/><rect x="88" y="102.5" width="6" height="2.5"/></g>
+    <ellipse cx="50" cy="122" rx="47" ry="4.5" class="tb-ground"/>
+    ${[8,20,33,63,76,88].map(tuft).join("")}
+    <g class="ol-sway">${back}</g>
+    <path class="ol-bk" d="M30 124C38 121 41 113 40 105C38 97 42 90 41 83C40 78 44 74 47 71L55 71C58 75 61 80 58 85C57 92 62 98 60 106C59 114 63 121 71 124Z"/>
+    <path class="ol-bd" stroke-width=".8" d="M44 122C42 108 46 98 43 86M50 120C47 104 52 94 49 78M56 122C57 108 53 98 56 84M41 108C47 104 53 112 60 106"/>
+    <ellipse class="ol-k" cx="50" cy="101" rx="3.3" ry="5.4"/>
+    <path class="ol-br" stroke-width="3.4" d="M46 76C38 70 31 66 26 56M56 76C62 70 69 66 74 56M47 74C43 62 40 52 36 44M55 74C59 62 62 52 66 42"/>
+    <path class="ol-br" stroke-width="2.5" d="M49 73C48 60 50 40 50 24M30 62C24 54 22 46 20 38M70 62C76 52 76 40 74 28"/>
+    <path class="ol-br" stroke-width="1.7" d="M50 36C42 30 36 26 32 22M52 36C60 30 66 28 70 24M36 44C30 40 26 34 24 30M66 42C72 38 76 34 78 30"/>
+    <g class="ol-sway">${LL[0]}${LL[1]}${LL[2]}${ol}</g>
+  </svg>`;
+  return _olive;
+}
+
+/* ==================== PANTALLA DE CARGA ==================== */
+(function(){
+  const ids=Object.keys(MASCOTS),an=["pet_wave","happy_hop","idle_wink","pet_cheer","victory_laurel","happy_hop"];
+  const ph=["Per olivam ad astra","Festina lente","Carpe diem","Docendo discitur","Veni, vidi, vici"];
+  const rays=Array.from({length:14},(_,i)=>{const a=i*.4488,p=(d,w)=>`${300+Math.cos(a+w)*d} ${130+Math.sin(a+w)*d}`;return `<path d="M300 130L${p(190,-.08)}L${p(190,.08)}Z" style="fill:var(--laurel)" opacity=".16"/>`}).join("");
+  const cols=Array.from({length:6},(_,i)=>`<rect x="${117+i*28}" y="392" width="12" height="62" style="fill:var(--marble)" stroke="var(--marble-d)"/><rect x="${114+i*28}" y="388" width="18" height="5" style="fill:var(--marble-d)"/>`).join("");
+  const arch=Array.from({length:4},(_,i)=>`<path d="M${248+i*38} 470v-24a11 11 0 0 1 22 0v24z" style="fill:var(--olive-b)"/>`).join("");
+  const tree=(x,y,s)=>`<g transform="translate(${x} ${y}) scale(${s})"><path d="M-6 0Q-3 -30 -2 -50L5 -50Q3 -30 9 0Z" fill="#7A5233"/><ellipse cx="0" cy="-62" rx="32" ry="22" style="fill:var(--olive-d)"/><ellipse cx="-16" cy="-52" rx="19" ry="13" style="fill:var(--olive)"/><ellipse cx="17" cy="-56" rx="19" ry="14" style="fill:var(--olive)"/><ellipse cx="2" cy="-73" rx="17" ry="10" fill="#B5CC98" opacity=".6"/></g>`;
+  const d=document.createElement("div");d.id="loader";
+  d.innerHTML=`<svg class="scene" viewBox="0 0 400 700" preserveAspectRatio="xMidYMax slice" aria-hidden="true">
+    <defs><linearGradient id="ldSky" x1="0" y1="0" x2="0" y2="1"><stop offset="0" style="stop-color:var(--acc-b)"/><stop offset=".7" style="stop-color:var(--laurel-b)"/></linearGradient></defs>
+    <rect width="400" height="700" fill="url(#ldSky)"/>
+    <g style="transform-origin:300px 130px;animation:ldSpin 50s linear infinite">${rays}</g>
+    <circle cx="300" cy="130" r="34" style="fill:var(--laurel)"/><circle cx="300" cy="130" r="26" fill="#fff" opacity=".25"/>
+    <g style="fill:var(--card)" opacity=".8"><ellipse cx="90" cy="110" rx="44" ry="13"/><ellipse cx="120" cy="100" rx="28" ry="12"/><ellipse cx="210" cy="200" rx="38" ry="11"/><ellipse cx="40" cy="230" rx="30" ry="9"/></g>
+    <path d="M0 470Q100 395 210 450T400 425V700H0Z" style="fill:var(--olive-b)"/>
+    <path d="M108 388L200 345L292 388Z" style="fill:var(--marble)" stroke="var(--marble-d)"/><circle cx="200" cy="373" r="6" style="fill:var(--laurel)"/>${cols}
+    <rect x="104" y="454" width="192" height="8" style="fill:var(--marble-d)"/><rect x="96" y="462" width="208" height="8" style="fill:var(--marble)"/>
+    <rect x="244" y="430" width="156" height="42" style="fill:var(--marble-d)" opacity=".85"/>${arch}
+    ${tree(40,520,1.15)}${tree(365,525,1.05)}
+    <path d="M0 540Q130 500 270 535T400 515V700H0Z" style="fill:var(--olive)" opacity=".55"/>
+    <path d="M160 700L190 470H210L260 700Z" style="fill:var(--marble)" opacity=".8"/>
+  </svg>
+  <div class="cast">${ids.map((id,i)=>`<div class="cm" style="animation-delay:${(.15+i*.12).toFixed(2)}s">${renderCharacterSVG(id,an[i%an.length],84)}<b>${MASCOTS[id].name}</b></div>`).join("")}</div>
+  <div class="ld-box"><h1>Olivius Latín</h1><div class="ld-bar"><i></i></div><div id="ldPh" style="font-style:italic;font-weight:800;color:var(--mut);min-height:20px">${ph[0]}</div><small style="color:var(--mut)">Toca para entrar</small></div>`;
+  document.body.appendChild(d);
+  let n=0;const iv=setInterval(()=>{const e=document.getElementById("ldPh");if(e)e.textContent=ph[++n%ph.length];},700);
+  const close=()=>{clearInterval(iv);d.classList.add("out");setTimeout(()=>d.remove(),700);};
+  d.addEventListener("click",close);setTimeout(close,3600);
+})();
+
+/* ==================== CUENTA Y GUARDADO EN LA NUBE ==================== */
+const cloud={ref:null,state:"local",ready:false,t:null};
+function mergeRemote(r){
+  ["xp","sessions","streak","tot","hit"].forEach(k=>{if((+r[k]||0)>(+stats[k]||0))stats[k]=+r[k];});
+  if(String(r.last||"")>String(stats.last||""))stats.last=r.last;
+  Object.keys(r.tree||{}).forEach(k=>{stats.tree[k]=Math.max(stats.tree[k]||0,r.tree[k]||0);});
+  Object.keys(r.done||{}).forEach(k=>{if(!(k in stats.done))stats.done[k]=r.done[k];});
+  stats.fcDone=[...new Set([...(stats.fcDone||[]),...(r.fcDone||[])])];
+  const seen=new Set((stats.customNotes||[]).map(x=>JSON.stringify(x)));
+  (r.customNotes||[]).forEach(x=>{if(!seen.has(JSON.stringify(x)))stats.customNotes.push(x);});
+}
+function cloudPush(){
+  if(!cloud.ref||!cloud.ready)return;
+  clearTimeout(cloud.t);
+  cloud.t=setTimeout(async()=>{
+    try{await cloud.ref.set(JSON.parse(JSON.stringify(stats)));cloud.state="sync";}catch(e){cloud.state="error";}
+    setAcctIcon();
+  },1200);
+}
+function setAcctIcon(){const b=document.getElementById("acctBtn");if(b)b.textContent=cloud.state==="sync"?"☁️":"👤";}
+async function cloudInit(){
+  try{
+    if(!(window.claude&&claude.use))return;
+    const [db,user]=await Promise.all([claude.use("db"),claude.use("user")]);
+    if(!db||!user)return;
+    const uid=await user.id();
+    cloud.ref=db.doc("data/users/"+uid+"/progress");
+    const sn=await cloud.ref.get();
+    if(sn.exists)mergeRemote(sn.data());
+    cloud.ready=true;cloud.state="sync";
+    saveStats();setAcctIcon();show();
+  }catch(e){cloud.state="error";setAcctIcon();}
+}
+function openAcct(){
+  const msg={
+    sync:"☁️ <b>Sesión iniciada.</b> Tu progreso (XP, frutos y racha) se guarda en tu cuenta de Claude y te acompaña a cualquier dispositivo donde abras esta página con esa misma cuenta.",
+    error:"No se pudo guardar en la nube ahora mismo. Tu progreso sigue a salvo en este navegador.",
+    local:"Para guardar tu progreso en la nube, inicia sesión con tu correo en claude.ai y abre esta página desde esa cuenta. Mientras tanto, tu progreso se guarda solo en este navegador."
+  }[cloud.state];
+  const m=document.createElement("div");m.className="acct-bg";m.dataset.a="acctClose";
+  m.innerHTML=`<div class="acct-card" data-a="noop"><h2 style="margin:0 0 8px">👤 Tu cuenta</h2><p style="margin:0 0 14px;line-height:1.5">${msg}</p>${cloud.state==="sync"?`<button class="btn" style="width:100%;margin-bottom:8px" data-a="acctSync">🔄 Sincronizar ahora</button>`:""}<button class="btn g" style="width:100%" data-a="acctClose">Cerrar</button></div>`;
+  document.body.appendChild(m);
+}
+Object.assign(ACTIONS,{
+  noop:()=>{},acct:openAcct,
+  acctClose:()=>document.querySelector(".acct-bg")?.remove(),
+  acctSync:()=>{cloudPush();document.querySelector(".acct-bg")?.remove();}
+});
+(()=>{const i=$("#ifaceBtn");if(!i)return;const b=i.cloneNode(false);b.id="acctBtn";b.dataset.a="acct";b.title="Tu cuenta";b.textContent="👤";i.insertAdjacentHTML("beforebegin",b.outerHTML);})();
+Promise.race([cloudInit(),new Promise(r=>setTimeout(r,10000))]);
+
+show();
+</script>
+</body>
+</html>
